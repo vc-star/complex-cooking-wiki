@@ -2,7 +2,7 @@
 
 《星露谷物语》复杂料理 Mod 的中英文玩家手册。查原料、看流程图，或在第一次下厨前翻一遍入门指南。
 
-**[打开中文 Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=zh#/) · [Read in English](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
+**[Mod 下载 · Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [打开中文 Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=zh#/) · [Read in English](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
 [新手入门](https://vc-star.github.io/complex-cooking-wiki/#/start) · [全部菜谱](https://vc-star.github.io/complex-cooking-wiki/#/recipes) · [安装与兼容](https://vc-star.github.io/complex-cooking-wiki/#/install)
 
@@ -64,7 +64,7 @@ README.md
 
 A Chinese and English player handbook for the **Complex Cooking** mod for Stardew Valley.
 
-**[Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
+**[Download the mod on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
 The current catalog covers **351 recipes** for the **1.5.2 main release**: 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, and 126 Cornucopia recipes. The base-game entries include 80 kitchen dishes and Triple Shot Espresso. Cornucopia coverage matches compatibility pack **1.0.1**.
 
