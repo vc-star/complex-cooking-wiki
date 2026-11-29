@@ -1,0 +1,79 @@
+# Complex Cooking Wiki · 复杂料理手册
+
+《星露谷物语》复杂料理 Mod 的中英文玩家手册。查原料、看流程图，或在第一次下厨前翻一遍入门指南。
+
+**[打开中文 Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=zh#/) · [Read in English](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
+
+[新手入门](https://vc-star.github.io/complex-cooking-wiki/#/start) · [全部菜谱](https://vc-star.github.io/complex-cooking-wiki/#/recipes) · [安装与兼容](https://vc-star.github.io/complex-cooking-wiki/#/install)
+
+## 手册里有什么
+
+- 菜谱的原料、数量、每批产量、制作步骤和像素流程图，支持中英文切换与打印。
+- 按菜名、食材或工位搜索，按内容包与厨具筛选；图鉴和列表两种浏览方式。
+- 厨房布局、手动与自动加工、料理品质、售价试算、厨艺职业及兼容说明。
+- 收藏菜谱、记录做过的料理、导出料理簿。记录保存在当前浏览器，与游戏存档独立。
+
+当前对应 **N 网主包 1.5.2**，共收录 **351 项配方**：
+
+| 内容 | 数量 |
+| --- | ---: |
+| [原版 / Base Game](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=base) | 81 |
+| [Stardew Valley Expanded（SVE）](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=sve) | 26 |
+| [Ridgeside Village（RSV）](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=rsv) | 46 |
+| [东斯卡普 / East Scarp](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=eastscarp) | 15 |
+| [野面粉 / Wildflour](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=wildflour) | 57 |
+| [聚宝盆 / Cornucopia](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=cornucopia) | 126 |
+
+原版部分包含 80 道厨房料理与三倍浓缩咖啡。扩展料理需要对应的原 Mod 和独立 `[CC]` 适配包；聚宝盆当前对应适配包 **1.0.1**，收录家庭厨师基础、必备和扩展共 126 道。
+
+聚宝盆菜谱页可查看灵活配料开、关两版；存在 SVE 原料联动的菜谱还可切换相应版本。按自己游戏里实际生效的配置选择即可。
+
+## 本地预览与发布
+
+网站使用 HTML、CSS 和 JavaScript，无需构建。在 `index.html` 所在目录运行：
+
+```sh
+python -m http.server 5087
+```
+
+然后打开 [http://localhost:5087/](http://localhost:5087/)。
+
+GitHub 仓库根目录中的网页文件与图片目录应保持以下结构：
+
+```text
+index.html
+app.js
+data.js
+i18n.js
+style.css
+layout.css
+assets/
+README.md
+```
+
+在 **Settings → Pages** 中选择 **Deploy from a branch → main → / (root)** 并保存。之后提交网页或图片更新，GitHub Pages 会自动部署。
+
+通过 GitHub 网页上传时，每批最多 100 个文件，保留 `assets` 里的目录结构。更新菜谱时一并同步材料、产量、中英文说明和流程图。
+
+## 反馈
+
+发现缺图、错字或制作步骤不符，可以[提交 Issue](https://github.com/vc-star/complex-cooking-wiki/issues)。附上菜谱链接、使用的 Mod／适配包版本和 Wiki 语言，方便定位；有截图也欢迎贴上。
+
+<details>
+<summary>English</summary>
+
+A Chinese and English player handbook for the **Complex Cooking** mod for Stardew Valley.
+
+**[Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
+
+The current catalog covers **351 recipes** for the **1.5.2 main release**: 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, and 126 Cornucopia recipes. The base-game entries include 80 kitchen dishes and Triple Shot Espresso. Cornucopia coverage matches compatibility pack **1.0.1**.
+
+Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages include flexible-ingredient modes and SVE ingredient variants where supported.
+
+Expansion recipes require their source mods and matching `[CC]` packs. Bookmarks and cooking records are saved in your browser, separately from your game save; the cookbook can be exported as JSON.
+
+For a local preview, run `python -m http.server 5087` beside `index.html` and open `http://localhost:5087/`. GitHub Pages serves the files from `main`, using the repository root.
+
+Found an error? [Open an issue](https://github.com/vc-star/complex-cooking-wiki/issues) with the recipe link, mod and pack versions, and Wiki language.
+
+</details>
