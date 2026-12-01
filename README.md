@@ -13,7 +13,7 @@
 - 厨房布局、手动与自动加工、料理品质、售价试算、厨艺职业及兼容说明。
 - 收藏菜谱、记录做过的料理、导出料理簿。记录保存在当前浏览器，与游戏存档独立。
 
-当前对应 **N 网主包 1.5.2**，共收录 **351 项配方**：
+手册对应 N 网 **主包 1.5.3** 与 **聚宝盆适配包 1.0.2**，共收录 **425 项配方**。
 
 | 内容 | 数量 |
 | --- | ---: |
@@ -22,9 +22,9 @@
 | [Ridgeside Village（RSV）](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=rsv) | 46 |
 | [东斯卡普 / East Scarp](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=eastscarp) | 15 |
 | [野面粉 / Wildflour](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=wildflour) | 57 |
-| [聚宝盆 / Cornucopia](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=cornucopia) | 126 |
+| [聚宝盆 / Cornucopia](https://vc-star.github.io/complex-cooking-wiki/#/recipes?pack=cornucopia) | 200 |
 
-原版部分包含 80 道厨房料理与三倍浓缩咖啡。扩展料理需要对应的原 Mod 和独立 `[CC]` 适配包；聚宝盆当前对应适配包 **1.0.1**，收录家庭厨师基础、必备和扩展共 126 道。
+原版部分包含 80 道厨房料理与三倍浓缩咖啡。扩展料理需要对应的原 Mod 和独立 `[CC]` 适配包；聚宝盆收录家庭厨师的 126 道及世界旅行者基础的 74 道。聚宝盆适配包 1.0.2 需要主包 1.5.3 或更新版本。
 
 聚宝盆菜谱页可查看灵活配料开、关两版；存在 SVE 原料联动的菜谱还可切换相应版本。按自己游戏里实际生效的配置选择即可。
 
@@ -66,7 +66,7 @@ A Chinese and English player handbook for the **Complex Cooking** mod for Starde
 
 **[Download the mod on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
-The current catalog covers **351 recipes** for the **1.5.2 main release**: 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, and 126 Cornucopia recipes. The base-game entries include 80 kitchen dishes and Triple Shot Espresso. Cornucopia coverage matches compatibility pack **1.0.1**.
+The current catalog covers **425 recipes**, for the Nexus releases of Complex Cooking **1.5.3** and the Cornucopia pack **1.0.2**: 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, and 200 Cornucopia recipes. The base-game entries include 80 kitchen dishes and Triple Shot Espresso. Cornucopia 1.0.2 requires Complex Cooking 1.5.3 or later.
 
 Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages include flexible-ingredient modes and SVE ingredient variants where supported.
 

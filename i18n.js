@@ -626,7 +626,7 @@ SpaceCore 发布页|SpaceCore download page
     localize(document.body);
     document.title = translate(document.title);
     const description = document.querySelector('meta[name="description"]');
-    if (language === 'en') description.content = 'Complex Cooking 1.5.2 Wiki: 351 recipes across the base game, SVE, RSV, East Scarp, Wildflour, and 126 Cornucopia recipes. Ingredients, variants, diagrams, skills, and compatibility.';
+    if (language === 'en') description.content = 'Complex Cooking 1.5.3 Wiki: 425 recipes across the base game, SVE, RSV, East Scarp, Wildflour, and 200 Cornucopia recipes. Ingredients, variants, diagrams, skills, and compatibility.';
     const observer = new MutationObserver(records => {
       observer.disconnect();
       for (const record of records) {

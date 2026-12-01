@@ -1,7 +1,7 @@
 'use strict';
 const DATA = window.WIKI_DATA;
-// Public release version is independent of the installed development DLL version.
-const RELEASE_VERSION = '1.5.2';
+// Nexus main release covered by this Wiki.
+const WIKI_VERSION = '1.5.3';
 const copy = (zh, en) => window.WIKI_I18N.language === 'en' ? en : zh;
 const localizedSearchText = value => `${value} ${window.WIKI_I18N.translate(value)}`;
 const RECIPES = DATA.recipes;
@@ -263,12 +263,17 @@ function packInstallContent() {
 }
 
 function cornucopiaGuide() {
-  return `<p>${copy('安装主包 1.5.2 与 [CC] Cornucopia 1.0.1。现收录家庭厨师基础 39 道、必备新增 37 道、扩展新增 50 道，共 126 道；其他未适配菜谱仍可在原菜单或 Better Crafting 中直接制作。','Install the 1.5.2 main mod and [CC] Cornucopia 1.0.1. Includes 39 Home Cook Basic recipes, 37 additional Essential recipes, and 50 additional Extended recipes, for 126 total. Other recipes retain direct crafting in the original menu or Better Crafting.')}</p>
-    <p>${copy('在原聚宝盆配置中启用对应的 HomeCook_Essential、HomeCook_Extended 层级。菜谱是否解锁、来源原料是否可用，仍按原 Mod 的规则。','Enable the corresponding HomeCook_Essential and HomeCook_Extended tiers in the source Cornucopia config. Recipe unlocks and ingredient availability still follow the source mod.')}</p>
-    <p>${copy('Enable Flexible Recipes 默认开启，62 道菜支持指定范围的替代原料。配方页可切换开、关两版；苹果苏打开启时用 1 个苹果，关闭时用 2 个。Enable Hyperflexible Recipes 暂不覆盖。','Enable Flexible Recipes defaults to on; 62 recipes support the specified substitutions. Recipe pages show both modes. Apple Cider uses 1 apple with it on and 2 with it off. Enable Hyperflexible Recipes is not covered.')}</p>
-    <p>${copy('越南三明治、主厨沙拉、蜜汁梨、奶油南瓜汤另有 SVE 原料联动版。请按游戏实际生效的来源兼容设置选择配方页版本；仅装入 SVE 不代表来源补丁已生效。','Banh Mi, Chef Salad, Poached Pear, and Butternut Squash Soup also have SVE ingredient variants. Match the recipe-page selection to the source compatibility patch active in your game; installing SVE alone does not guarantee that patch is active.')}</p>
-    <p>${copy('更换来源配方设置前先完成当前料理，再重新载入游戏；联机玩家保持一致。聚宝盆替换黄油的六道 SVE 菜仍保留来源的直接制作方式。','Finish current batches before changing source recipe settings, then reload the game. Keep these settings consistent in multiplayer. The six SVE recipes whose butter is replaced by Cornucopia still retain direct crafting.')}</p>
-    <a class="text-link" href="#/recipes?pack=cornucopia">${copy('查看聚宝盆 126 道菜 →','Browse 126 Cornucopia recipes →')}</a>`;
+  return `<p>${copy('安装 N 网主包 1.5.3 和 [CC] Cornucopia 1.0.2 后，可使用下列 200 道聚宝盆料理的流程。','Use Complex Cooking 1.5.3 with [CC] Cornucopia 1.0.2 from Nexus for the 200 Cornucopia recipes listed below.')}</p>
+    ${table([copy('菜谱层级','Recipe tier'),copy('新增道数','Recipes added')],[
+      [copy('家庭厨师基础','Home Cook Basic'),'39'],
+      ['HomeCook_Essential','37'],
+      ['HomeCook_Extended','50'],
+      ['World Traveler','74']
+    ])}
+    <p>${copy('在聚宝盆设置中启用相应层级。菜谱解锁和食材仍按原 Mod 的规则。','Enable the corresponding tier in Cornucopia. The source mod controls recipe unlocks and ingredient availability.')}</p>
+    <p>${copy('105 道支持灵活配料，4 道可查看 SVE 原料联动版。菜谱页可按游戏实际设置切换。适配范围包括 Enable Flexible Recipes，暂不包含 Enable Hyperflexible Recipes。','105 recipes support flexible ingredients, and four have SVE ingredient variants. Switch versions on the recipe page to match your game settings. Coverage includes Enable Flexible Recipes. Enable Hyperflexible Recipes is outside this scope.')}</p>
+    <p>${copy('更改配方设置前先完成当前料理，随后重新载入游戏。联机时保持设置一致。聚宝盆替换黄油的六道 SVE 菜沿用原菜单制作。','Finish current batches before changing recipe settings, then reload the game. Use matching settings in multiplayer. The six SVE recipes affected by Cornucopia’s butter override still use menu crafting.')}</p>
+    <a class="text-link" href="#/recipes?pack=cornucopia">${copy('查看聚宝盆 200 道菜 →','Browse 200 Cornucopia recipes →')}</a>`;
 }
 
 function installPage() {
@@ -280,7 +285,7 @@ function installPage() {
       <li><a href="https://www.nexusmods.com/stardewvalley/mods/5098" target="_blank" rel="noopener noreferrer">Generic Mod Config Menu ↗</a><span>1.16.0+</span></li>
     </ul>
     <p>${copy('适用于星露谷物语 1.6.15。装好以上必装前置，将含 manifest.json 的 ComplexCooking 文件夹放进 Mods，通过 SMAPI 启动。','For Stardew Valley 1.6.15. Install all required dependencies above, place the ComplexCooking folder containing manifest.json in Mods, and launch through SMAPI.')}</p>
-    <p>${copy('更新前退出游戏并备份存档，再替换旧 ComplexCooking 文件夹；保留 config.json 可沿用设置。所有联机玩家统一使用 1.5.2，并安装一致版本的依赖。','Exit the game and back up your save before replacing the old ComplexCooking folder. Keep config.json to retain settings. Every multiplayer participant needs 1.5.2 and matching dependencies.')}</p>
+    <p>${copy('更新前退出游戏并备份存档，再替换旧 ComplexCooking 文件夹；保留 config.json 可沿用设置。联机玩家请统一主包、适配包和前置版本。','Exit the game and back up your save before replacing the old ComplexCooking folder. Keep config.json to retain settings. Use matching versions of the main mod, compatibility packs, and dependencies in multiplayer.')}</p>
   `)}
   ${section('settings','','设置',`
     <p>${copy('打开 GMCM → 复杂料理。','Open GMCM → Complex Cooking.')}</p>
@@ -294,7 +299,7 @@ function installPage() {
   ${section('compatibility','','可选兼容',`
     
     <details id="content-packs"><summary>${copy('独立料理适配包','Separate cooking packs')}</summary>${packInstallContent()}</details>
-    <details id="cornucopia"><summary>${copy('聚宝盆 · 126 道','Cornucopia · 126 Recipes')}</summary>${cornucopiaGuide()}</details>
+    <details id="cornucopia"><summary>${copy('聚宝盆 · 200 道','Cornucopia · 200 Recipes')}</summary>${cornucopiaGuide()}</details>
     <details id="farmers-store"><summary>${copy('农夫小店 1.0.3','Farmer’s Store 1.0.3')}</summary>
       <p>${copy('进入目标建筑，在 GMCM → 复杂料理 → 当前建筑厨房选择系统；默认使用农夫小店厨房。选择复杂料理后，农舍使用自带厨房，其他室内建筑可摆放购买的工位。','Enter the building and choose its kitchen in GMCM → Complex Cooking → Current Building Kitchen. Farmer’s Store is the default. Choosing Complex Cooking uses the built-in farmhouse kitchen and allows purchased stations in other indoor buildings.')}</p>
       ${table([copy('购买处','Vendor'),copy('设备','Equipment')],[
@@ -332,7 +337,7 @@ function renderRail() {
   $('.site-layout').classList.toggle('no-rail',rail.hidden);
   rail.innerHTML=headings.length?`<div class="rail-inner"><nav class="rail-toc" aria-label="本页目录">${headings.map(h=>`<a href="#${esc(h.id)}" data-scroll="${esc(h.id)}">${esc(h.dataset.toc)}</a>`).join('')}</nav></div>`:'';
 }
-function route() {const raw=location.hash.slice(1)||'/';const parsed=new URL(raw,'https://wiki.local');const path=parsed.pathname.split('/').filter(Boolean);const id=path[0]||'home';currentPage=id;const titles={home:'首页',recipes:'全部菜谱',start:'新手入门',stations:'厨具与工位',techniques:'切配与控火',quality:'料理品质',skills:'厨艺与职业',notebook:'我的料理簿',install:'安装与常见问题',updates:'更新记录'};let body='';let title=titles[id]||'页面未找到';if(id==='home')body=homePage();else if(id==='recipes')body=recipesPage(parsed.searchParams);else if(id==='recipe'){let recipeId='';try{recipeId=decodeURIComponent(path[1]||'');}catch{}const r=byId.get(recipeId);if(r){body=detailPage(r);title=recipeName(r);}else body=notFound();}else {const pages={start:startPage,stations:stationsPage,techniques:techniquesPage,quality:qualityPage,skills:skillsPage,notebook:notebookPage,install:installPage,updates:updatesPage};body=pages[id]?pages[id]():notFound();}$('#main').innerHTML=body;$('.header-version').innerHTML=`<i></i>v${esc(RELEASE_VERSION)}`;document.title=`${title} · 复杂料理 Wiki`;document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(id==='recipe'?'recipes':id);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('#recipe-total').textContent=RECIPES.length;syncCounts();if(id==='recipes')updateCatalog();if(id==='quality')updateCalculator();if(id==='notebook')updateNotebook();renderRail();closeMenu();window.scrollTo({top:0,behavior:'instant'});if(parsed.hash){const target=document.getElementById(parsed.hash.slice(1));if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView();}}}
+function route() {const raw=location.hash.slice(1)||'/';const parsed=new URL(raw,'https://wiki.local');const path=parsed.pathname.split('/').filter(Boolean);const id=path[0]||'home';currentPage=id;const titles={home:'首页',recipes:'全部菜谱',start:'新手入门',stations:'厨具与工位',techniques:'切配与控火',quality:'料理品质',skills:'厨艺与职业',notebook:'我的料理簿',install:'安装与常见问题',updates:'更新记录'};let body='';let title=titles[id]||'页面未找到';if(id==='home')body=homePage();else if(id==='recipes')body=recipesPage(parsed.searchParams);else if(id==='recipe'){let recipeId='';try{recipeId=decodeURIComponent(path[1]||'');}catch{}const r=byId.get(recipeId);if(r){body=detailPage(r);title=recipeName(r);}else body=notFound();}else {const pages={start:startPage,stations:stationsPage,techniques:techniquesPage,quality:qualityPage,skills:skillsPage,notebook:notebookPage,install:installPage,updates:updatesPage};body=pages[id]?pages[id]():notFound();}$('#main').innerHTML=body;$('.header-version').innerHTML=`<i></i>v${esc(WIKI_VERSION)}`;document.title=`${title} · 复杂料理 Wiki`;document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(id==='recipe'?'recipes':id);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('#recipe-total').textContent=RECIPES.length;syncCounts();if(id==='recipes')updateCatalog();if(id==='quality')updateCalculator();if(id==='notebook')updateNotebook();renderRail();closeMenu();window.scrollTo({top:0,behavior:'instant'});if(parsed.hash){const target=document.getElementById(parsed.hash.slice(1));if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView();}}}
 function notFound() {return `${crumbs('页面未找到')}<div class="not-found"><h1>这一页，还没收进手册。</h1><a class="solid-button" href="#/recipes">去翻菜谱 →</a></div>`;}
 
 const searchDocs=[
