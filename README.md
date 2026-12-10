@@ -67,7 +67,7 @@ A Chinese and English player handbook for the **Complex Cooking** mod for Starde
 
 **[Download the mod on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
-The Wiki covers **785 recipes** for Complex Cooking **1.5.5**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. [CC] Cornucopia 1.0.5 requires Cornucopia Cooking Recipes 1.0.10 or later. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
+The Wiki covers **785 recipes** for Complex Cooking **1.5.7**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. [CC] Cornucopia 1.0.5 requires Cornucopia Cooking Recipes 1.0.10 or later. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
 
 Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages cover flexible and hyperflexible ingredients, SVE ingredient variants, and board collection. The original recipe pages for 11 base-game and six SVE dishes also include their Cornucopia override workflows.
 

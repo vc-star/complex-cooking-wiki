@@ -310,7 +310,7 @@ function packInstallContent() {
 }
 
 function cornucopiaGuide() {
-  return `<p>${copy('安装主包 1.5.5+、[CC] Cornucopia 1.0.5 和 Cornucopia Cooking Recipes 1.0.10+。菜谱随来源 Mod 的设置和进度解锁。','Install Complex Cooking 1.5.5+, [CC] Cornucopia 1.0.5 and Cornucopia Cooking Recipes 1.0.10+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
+  return `<p>${copy('[CC] Cornucopia 1.0.5 需要主包至少 1.5.5，并搭配 Cornucopia Cooking Recipes 1.0.10+。菜谱随来源 Mod 的设置和进度解锁。','[CC] Cornucopia 1.0.5 requires Complex Cooking 1.5.5 or later and Cornucopia Cooking Recipes 1.0.10+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
     ${table([copy('来源档位','Recipe tier'),copy('家庭厨师','Home Cook'),copy('世界旅行者','World Traveler')],[
       [copy('基础','Basic'),'39','113'],
       [copy('必备','Essential'),'76','197'],
@@ -332,7 +332,7 @@ function installPage() {
       <li><a href="https://www.nexusmods.com/stardewvalley/mods/5098" target="_blank" rel="noopener noreferrer">Generic Mod Config Menu ↗</a><span>1.16.0+</span></li>
     </ul>
     <p>${copy('适用于星露谷物语 1.6.15。装好以上必装前置，将含 manifest.json 的 ComplexCooking 文件夹放进 Mods，通过 SMAPI 启动。','For Stardew Valley 1.6.15. Install all required dependencies above, place the ComplexCooking folder containing manifest.json in Mods, and launch through SMAPI.')}</p>
-    <p>${copy('更新前退出游戏并备份存档，再替换旧 ComplexCooking 文件夹；保留 config.json 可沿用设置。联机玩家请统一主包、适配包和前置版本。','Exit the game and back up your save before replacing the old ComplexCooking folder. Keep config.json to retain settings. Use matching versions of the main mod, compatibility packs, and dependencies in multiplayer.')}</p>
+    <p>${copy('更新前退出游戏并备份存档，再替换旧 ComplexCooking 文件夹；保留 config.json 可沿用设置。联机玩家请统一主包、适配包和前置版本。如果提示工位配方不一致，请统一灵活配料和相关设置后重新进档。受影响的菜仍可在烹饪菜单直接制作。','Exit the game and back up your save before replacing the old ComplexCooking folder. Keep config.json to retain settings. Use matching versions of the main mod, compatibility packs, and dependencies in multiplayer. If workstation recipes differ, match the ingredient substitution settings and rejoin. Affected dishes can still be cooked directly from the cooking menu.')}</p>
   `)}
   ${section('settings','','设置',`
     <p>${copy('打开 GMCM → 复杂料理。','Open GMCM → Complex Cooking.')}</p>
