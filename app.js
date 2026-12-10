@@ -5,7 +5,7 @@ const WIKI_VERSION = DATA.version;
 const copy = (zh, en) => window.WIKI_I18N.language === 'en' ? en : zh;
 const localizedSearchText = value => `${value} ${window.WIKI_I18N.translate(value)}`;
 const RECIPES = DATA.recipes;
-const PACKS = [{"id": "all", "zh": "全部", "en": "All"}, {"id": "base", "zh": "原版", "en": "Base Game"}, {"id": "sve", "zh": "SVE", "en": "SVE", "sourceZh": "SVE 1.15.11", "sourceEn": "SVE 1.15.11"}, {"id": "rsv", "zh": "RSV", "en": "RSV", "sourceZh": "RSV 2.5.17", "sourceEn": "RSV 2.5.17"}, {"id": "eastscarp", "zh": "东斯卡普", "en": "East Scarp", "sourceZh": "East Scarp Remastered 3.0.9", "sourceEn": "East Scarp Remastered 3.0.9"}, {"id": "wildflour", "zh": "野面粉", "en": "Wildflour", "sourceZh": "Wildflour’s Atelier Goods 2.1.2", "sourceEn": "Wildflour’s Atelier Goods 2.1.2"}, {"id": "cornucopia", "zh": "聚宝盆", "en": "Cornucopia", "sourceZh": "Cornucopia Cooking Recipes 1.0.9", "sourceEn": "Cornucopia Cooking Recipes 1.0.9"}, {"id": "loveofcooking", "zh": "烹饪之爱", "en": "Love of Cooking", "sourceZh": "Love of Cooking 2.0.9+", "sourceEn": "Love of Cooking 2.0.9+"}];
+const PACKS = [{"id": "all", "zh": "全部", "en": "All"}, {"id": "base", "zh": "原版", "en": "Base Game"}, {"id": "sve", "zh": "SVE", "en": "SVE", "sourceZh": "SVE 1.15.11", "sourceEn": "SVE 1.15.11"}, {"id": "rsv", "zh": "RSV", "en": "RSV", "sourceZh": "RSV 2.5.17", "sourceEn": "RSV 2.5.17"}, {"id": "eastscarp", "zh": "东斯卡普", "en": "East Scarp", "sourceZh": "East Scarp Remastered 3.0.9", "sourceEn": "East Scarp Remastered 3.0.9"}, {"id": "wildflour", "zh": "野面粉", "en": "Wildflour", "sourceZh": "Wildflour’s Atelier Goods 2.1.2", "sourceEn": "Wildflour’s Atelier Goods 2.1.2"}, {"id": "cornucopia", "zh": "聚宝盆", "en": "Cornucopia", "sourceZh": "Cornucopia Cooking Recipes 1.0.10+", "sourceEn": "Cornucopia Cooking Recipes 1.0.10+"}, {"id": "loveofcooking", "zh": "烹饪之爱", "en": "Love of Cooking", "sourceZh": "Love of Cooking 2.0.9+", "sourceEn": "Love of Cooking 2.0.9+"}];
 const recipeName = r => copy(r.name,r.english);
 const ingredientName = i => copy(i.name,i.english||window.WIKI_I18N.translate(i.name));
 const ingredientModes = {
@@ -147,7 +147,7 @@ function detailPage(r, variantId) {
   ));
   if(r.pack!=='base')context.push(copy(`需要来源 Mod 与 [CC] ${r.requiresContentPack}`,`Requires the source mod and [CC] ${r.requiresContentPack}`));
   if(r.loveOfCookingLevel)context.push(copy(`烹饪之爱等级 ${r.loveOfCookingLevel} 解锁`,`Unlocks at Love of Cooking level ${r.loveOfCookingLevel}`));
-  if(activeOverride)context.push(copy('需要 [CC] Cornucopia 1.0.4','Requires [CC] Cornucopia 1.0.4'));
+  if(activeOverride)context.push(copy('需要 [CC] Cornucopia 1.0.4+','Requires [CC] Cornucopia 1.0.4+'));
   if(r.collectWithoutPlate)context.push(copy('砧板成品可空手逐份领取','Collect servings from the cutting board by hand'));
   if(r.stackFinishedServings)context.push(copy('成品可成叠领取','Finished servings can be collected as a stack'));
   if((r.outputQuantity||1)>1)context.push(copy(`每批 ${r.outputQuantity} 份`,`Yields ${r.outputQuantity} per batch`));
@@ -310,14 +310,14 @@ function packInstallContent() {
 }
 
 function cornucopiaGuide() {
-  return `<p>${copy('安装主包 1.5.5、[CC] Cornucopia 1.0.4 和 Cornucopia Cooking Recipes 1.0.9+。菜谱随来源 Mod 的设置和进度解锁。','Install Complex Cooking 1.5.5, [CC] Cornucopia 1.0.4 and Cornucopia Cooking Recipes 1.0.9+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
+  return `<p>${copy('安装主包 1.5.5+、[CC] Cornucopia 1.0.5 和 Cornucopia Cooking Recipes 1.0.10+。菜谱随来源 Mod 的设置和进度解锁。','Install Complex Cooking 1.5.5+, [CC] Cornucopia 1.0.5 and Cornucopia Cooking Recipes 1.0.10+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
     ${table([copy('来源档位','Recipe tier'),copy('家庭厨师','Home Cook'),copy('世界旅行者','World Traveler')],[
       [copy('基础','Basic'),'39','113'],
       [copy('必备','Essential'),'76','197'],
       [copy('扩展','Extended'),'126','525']
     ])}
     <p>${copy('必备需要 More Crops。扩展还需要 More Flowers、Artisan Machines 及其前置，并启用 More Crops 的扩展作物、果树和香草。','Essential requires More Crops. Extended also requires More Flowers, Artisan Machines and their dependencies, plus the expanded crops, fruit trees and herbs in More Crops.')}</p>
-    <p>${copy('菜谱页可按游戏配置切换普通灵活（Enable Flexible Recipes）、特别灵活（Enable Hyperflexible Recipes）和 SVE 联动配方。来源改方后没有对应厨房流程的料理，仍在原菜单制作。','Use recipe pages to match the source settings for Flexible Recipes, Hyperflexible Recipes and SVE ingredient compatibility. If a source override has no matching kitchen process, use the original cooking menu.')}</p>
+    <p>${copy('菜谱页可按游戏配置切换普通灵活（Enable Flexible Recipes）、特别灵活（Enable Hyperflexible Recipes）和 SVE 联动配方。SVE 联动仅在游戏里的兼容补丁生效时使用。来源改方后没有对应厨房流程的料理，仍在原菜单制作。','Use recipe pages to match the source settings for Flexible Recipes, Hyperflexible Recipes and the SVE ingredient patch. Select the SVE version when that patch is active in your game. If a source override has no matching kitchen process, use the original cooking menu.')}</p>
     <p>${copy('聚宝盆改方生效时，11 道原版菜和 6 道 SVE 菜可按新原料在工位制作。在对应菜谱页选择与游戏用料一致的版本。标为 Flexible Cooking 的配方需该 Mod 的配方覆盖生效。','When Cornucopia recipe changes are active, 11 base-game dishes and six SVE dishes have matching workstation guides. In the recipe page, select the version with the ingredients shown in your game. Versions marked Flexible Cooking require that mod’s recipe override.')}</p>
     <p>${copy('聚宝盆配方允许分批备料。搅拌后可在领出混合物前补入符合配方的食材，再次搅拌。标明可空手领取的砧板成品一次取一份，背包满时会留在砧板上。','Cornucopia recipes support prepping in batches. Before collecting a mixture, add compatible ingredients to mix it again. Cutting board dishes marked for hand collection are picked up one serving at a time and stay on the board if your inventory is full.')}</p>
     <a class="text-link" href="#/recipes?pack=cornucopia">${copy(`查看聚宝盆 ${DATA.cornucopiaRecipeCount} 道菜 →`,`Browse ${DATA.cornucopiaRecipeCount} Cornucopia recipes →`)}</a>`;

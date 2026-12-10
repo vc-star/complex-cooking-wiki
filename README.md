@@ -13,7 +13,7 @@
 - 厨房布局、手动与自动加工、料理品质、售价试算、厨艺职业及兼容说明。
 - 收藏菜谱、记录做过的料理、导出料理簿。记录保存在当前浏览器，与游戏存档独立。
 
-手册对应复杂料理 **1.5.5**，共收录 **785 项配方**。聚宝盆改方对应适配包 **1.0.4**。
+手册对应复杂料理 **1.5.5**，共收录 **785 项配方**。聚宝盆使用适配包 **1.0.5**，需要 Cornucopia Cooking Recipes **1.0.10** 或更新版本。
 
 | 内容 | 数量 |
 | --- | ---: |
@@ -67,7 +67,7 @@ A Chinese and English player handbook for the **Complex Cooking** mod for Starde
 
 **[Download the mod on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
-The Wiki covers **785 recipes** for Complex Cooking **1.5.5**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. Cornucopia overrides use [CC] Cornucopia 1.0.4. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
+The Wiki covers **785 recipes** for Complex Cooking **1.5.5**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. [CC] Cornucopia 1.0.5 requires Cornucopia Cooking Recipes 1.0.10 or later. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
 
 Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages cover flexible and hyperflexible ingredients, SVE ingredient variants, and board collection. The original recipe pages for 11 base-game and six SVE dishes also include their Cornucopia override workflows.
 
