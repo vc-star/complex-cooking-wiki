@@ -29,6 +29,8 @@
 
 聚宝盆菜谱页可按游戏设置查看关闭、普通灵活、特别灵活及 SVE 原料联动配方。启用聚宝盆改方后，11 道原版菜和 6 道 SVE 菜可在原菜谱页切换对应流程。
 
+同时安装 Vanilla Plus Professions（VPP）时，可安装独立补丁，避免复杂料理厨具、盘子和备料被误放到地上。[VPP 补丁安装说明](https://vc-star.github.io/complex-cooking-wiki/#/install#vpp)
+
 ## 本地预览与发布
 
 网站使用 HTML、CSS 和 JavaScript，无需构建。在 `index.html` 所在目录运行：
@@ -72,6 +74,8 @@ The Wiki covers **785 recipes** for Complex Cooking **1.5.7**. The catalog inclu
 Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages cover flexible and hyperflexible ingredients, SVE ingredient variants, and board collection. The original recipe pages for 11 base-game and six SVE dishes also include their Cornucopia override workflows.
 
 Expansion recipes require their source mods and matching `[CC]` packs. Bookmarks and cooking records are saved in your browser, separately from your game save; the cookbook can be exported as JSON.
+
+If you use Vanilla Plus Professions (VPP), the optional patch prevents Complex Cooking cookware, plates, and prepped ingredients from being placed on the ground by mistake. [VPP patch installation](https://vc-star.github.io/complex-cooking-wiki/#/install#vpp)
 
 For a local preview, run `python -m http.server 5087` beside `index.html` and open `http://localhost:5087/`. GitHub Pages serves the files from `main`, using the repository root.
 

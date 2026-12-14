@@ -363,6 +363,12 @@ function installPage() {
       <p>${copy('两套技能各自升级和选择职业，手工成品的售价加成只按复杂料理结算。','The skills level and unlock professions separately. Handmade dishes use Complex Cooking sale bonuses.')}</p>
       <a class="text-link" href="#/recipes?pack=loveofcooking">${copy(`查看烹饪之爱 ${DATA.loveOfCookingRecipeCount} 道菜 →`,`Browse ${DATA.loveOfCookingRecipeCount} Love of Cooking recipes →`)}</a>
     </details>
+    <details id="vpp"><summary>Vanilla Plus Professions (VPP)</summary>
+      <p>${copy('此补丁修复与 VPP 同装时，搅拌盆、盘子、厨具或备料被误放到地上的问题。已留在地上的物品需要另行处理。','This patch prevents VPP from accidentally placing Complex Cooking bowls, plates, cookware, and prepped ingredients on the ground. Items already on the ground need to be recovered separately.')}</p>
+      <p>${copy('需要复杂料理 1.5.5+ 和 VPP 1.1.1+。保留两者，解压补丁，把 CCVppCompatibility 文件夹放入游戏 Mods。','Requires Complex Cooking 1.5.5+ and VPP 1.1.1+. Keep both mods installed, extract the patch, and place the CCVppCompatibility folder in Mods.')}</p>
+      <p>${copy('依赖原版烹饪菜单的 VPP 天赋仍在原入口触发。工位制作的品质、售价和经验沿用复杂料理规则。','VPP perks tied to vanilla cooking still trigger through their original menus. Workstation cooking follows Complex Cooking rules for quality, sale price, and experience.')}</p>
+      <a class="text-link" href="https://www.nexusmods.com/stardewvalley/mods/54899?tab=files">${copy('Nexus 下载页 →','Nexus downloads →')}</a>
+    </details>
     <details><summary>Better Crafting 2.18.0</summary><p>${copy('开启 ReplaceCooking 后，支持的菜谱打开复杂料理指南并在工位制作；其他菜谱沿用原制作规则。两套收藏分别保存。','With ReplaceCooking enabled, supported recipes open the Complex Cooking guide and are made at stations. Other recipes keep their original crafting rules. The two favorites systems are stored separately.')}</p></details>
     <details><summary>Restauranteer 1.1.1</summary><p>${copy('在默认酒吧厨房制作订单，冰箱提供原料，前方吧台有七格置物位。点单与报酬由 Restauranteer 管理；需启用默认酒吧地图改动并满足原事件条件。','Cook orders in the default saloon kitchen, using fridge ingredients and seven counter spaces at the front bar. Restauranteer handles orders and rewards. Enable its default saloon map changes and meet its event requirements.')}</p></details>
     <details><summary>${copy('厨房美化与新增菜谱','Kitchen retextures & added recipes')}</summary><p>${copy('台面跟随当前农舍贴图。使用原版厨房素材的房型可自动识别，也可用布局编辑器调整；自定义酒吧与姜岛地图需要单独适配。','Counters follow the current farmhouse texture. Layouts using vanilla kitchen tiles can be detected automatically or adjusted in the editor. Custom saloon and Island Farmhouse maps need separate compatibility work.')}</p><p>${copy('未接入或被修改的外部菜谱沿用各自的材料、解锁、产量和制作规则；不会因为同名、同料或同成品而被接管。','Unregistered or altered external recipes keep their own ingredients, unlocks, yields, and crafting rules. Matching a name, ingredient list, or output does not make them use our process.')}</p></details>
@@ -391,6 +397,7 @@ function notFound() {return `${crumbs('页面未找到')}<div class="not-found">
 
 const searchDocs=[
 {name:copy('烹饪之爱兼容','Love of Cooking compatibility'),terms:'烹饪之爱 love of cooking blueberry 独立 技能 经验 菜单 guide skill xp',href:'#/install#love-of-cooking'},
+{name:copy('VPP 兼容补丁','VPP compatibility patch'),terms:'vanilla plus professions vpp 搅拌盆 厨具 落地 摆放 地上 mixing bowl cookware dropped ground placement',href:'#/install#vpp'},
 {name:'新手入门',terms:'入门 开始 操作 getting started beginner first egg controls',href:'#/start'},
 {name:copy('扩展料理与独立适配包','Expansion recipes & cooking packs'),terms:'SVE RSV EastScarp Wildflour Cornucopia 东斯卡普 野面粉 聚宝盆 independent content packs flexible 灵活配料',href:'#/install#content-packs'},
 {name:'厨具与工位',terms:'厨房 布局 姜岛 盘架 工位 农舍 kitchen layout island farmhouse rack stations tools',href:'#/stations'},
