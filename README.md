@@ -6,6 +6,8 @@
 
 [新手入门](https://vc-star.github.io/complex-cooking-wiki/#/start) · [全部菜谱](https://vc-star.github.io/complex-cooking-wiki/#/recipes) · [安装与兼容](https://vc-star.github.io/complex-cooking-wiki/#/install)
 
+键鼠玩家可继续用标准版（Standard）。使用手柄请选 **Controller Support**，也支持键鼠。两个主包只装一个，切换时保留 `config.json`，存档通用。[手柄操作速查](https://vc-star.github.io/complex-cooking-wiki/?lang=zh#/start#controller)
+
 ## 手册里有什么
 
 - 菜谱的原料、数量、每批产量、制作步骤和像素流程图，支持中英文切换与打印。
@@ -13,7 +15,7 @@
 - 厨房布局、手动与自动加工、料理品质、售价试算、厨艺职业及兼容说明。
 - 收藏菜谱、记录做过的料理、导出料理簿。记录保存在当前浏览器，与游戏存档独立。
 
-手册对应复杂料理 **1.5.7**，共收录 **785 项配方**。聚宝盆使用适配包 **1.0.5**，需要 Cornucopia Cooking Recipes **1.0.10** 或更新版本。
+手册对应复杂料理 **1.5.8**，共收录 **785 项配方**。聚宝盆使用适配包 **1.0.5**，需要 Cornucopia Cooking Recipes **1.0.10** 或更新版本。
 
 | 内容 | 数量 |
 | --- | ---: |
@@ -69,7 +71,9 @@ A Chinese and English player handbook for the **Complex Cooking** mod for Starde
 
 **[Download the mod on Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/54899) · [Open the English Wiki](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/)**
 
-The Wiki covers **785 recipes** for Complex Cooking **1.5.7**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. [CC] Cornucopia 1.0.5 requires Cornucopia Cooking Recipes 1.0.10 or later. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
+Choose **Standard** for keyboard and mouse or **Controller Support** for both controller and keyboard/mouse input. Install only one edition. Both use the same saves. Keep `config.json` when switching. [Controller controls](https://vc-star.github.io/complex-cooking-wiki/?lang=en#/start#controller)
+
+The Wiki covers **785 recipes** for Complex Cooking **1.5.8**. The catalog includes 81 base-game entries, 26 SVE recipes, 46 RSV recipes, 15 East Scarp recipes, 57 Wildflour recipes, 525 Cornucopia recipes, and 35 Love of Cooking recipes. [CC] Cornucopia 1.0.5 requires Cornucopia Cooking Recipes 1.0.10 or later. [CC] LoveOfCooking 1.0.0 requires Love of Cooking 2.0.9 or later.
 
 Browse ingredients, quantities, yields, steps, and process diagrams. Search by recipe or ingredient, filter by content pack or station, and read about cooking controls, quality, skills, and compatibility. Cornucopia pages cover flexible and hyperflexible ingredients, SVE ingredient variants, and board collection. The original recipe pages for 11 base-game and six SVE dishes also include their Cornucopia override workflows.
 

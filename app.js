@@ -80,7 +80,7 @@ function homePage() {
   </section>
   <section class="home-section" id="first-dish"><div class="section-heading"><h2>从这四道开始</h2><a href="#/recipes">全部菜谱 ↗</a></div><div class="starter-recipes">${starters.map(id => {const r=byId.get(id);return `<a class="starter-recipe" href="${recipeUrl(r.id)}">${img(r.icon,recipeName(r))}<h3>${recipeName(r)}</h3><div class="small-ingredients">${textIngredients(recipeVariant(r))}</div></a>`;}).join('')}</div></section>
   <section class="home-section" id="find-station"><div class="section-heading"><h2>按工位查找</h2><a href="#/stations">厨具与工位 ↗</a></div><div class="station-strip">${TOOL_NAMES.map(t => `<a class="station-shortcut" href="${url('recipes',{tool:t})}">${img(toolImage(t),t)}<span>${t}</span></a>`).join('')}</div></section>
-  <div class="home-bottom"><section id="quick-reading"><div class="section-heading"><h2>常用指南</h2></div><ul class="reading-list"><li><a href="#/techniques"><b>切配与控火</b><em>↗</em></a></li><li><a href="#/quality"><b>品质与售价</b><em>↗</em></a></li><li><a href="#/skills"><b>厨艺与职业</b><em>↗</em></a></li><li><a href="#/install"><b>安装与常见问题</b><em>↗</em></a></li></ul></section><section class="quick-controls"><div class="section-heading"><h2>操作</h2></div><dl><div><dt><kbd>左键</kbd></dt><dd>拿放、判定</dd></div><div><dt><kbd>${copy('加工键','Cooking key')}</kbd></dt><dd>${copy('默认 Q，可在 GMCM 改键','Default Q; rebind in GMCM')}</dd></div><div><dt>${img('assets/tools/plate.png','空盘')}</dt><dd>装盘接取</dd></div></dl></section></div>`;
+  <div class="home-bottom"><section id="quick-reading"><div class="section-heading"><h2>常用指南</h2></div><ul class="reading-list"><li><a href="#/techniques"><b>切配与控火</b><em>↗</em></a></li><li><a href="#/quality"><b>品质与售价</b><em>↗</em></a></li><li><a href="#/skills"><b>厨艺与职业</b><em>↗</em></a></li><li><a href="#/install"><b>安装与常见问题</b><em>↗</em></a></li></ul></section><section class="quick-controls"><div class="section-heading"><h2>操作</h2><a href="#/start#controller">${copy('手柄操作','Controller controls')} ↗</a></div><dl><div><dt><kbd>左键</kbd></dt><dd>拿放、判定</dd></div><div><dt><kbd>${copy('加工键','Cooking key')}</kbd></dt><dd>${copy('默认 Q，可在 GMCM 改键','Default Q; rebind in GMCM')}</dd></div><div><dt>${img('assets/tools/plate.png','空盘')}</dt><dd>装盘接取</dd></div></dl></section></div>`;
 }
 function saveButton(r) {return `<button class="bookmark-small${saved.has(r.id)?' saved':''}" data-action="save" data-id="${r.id}" aria-label="${saved.has(r.id)?'取消收藏':'收藏'}${recipeName(r)}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?'★':'☆'}</button>`;}
 function gridItems(recipes) {return `<div class="recipe-grid">${recipes.map(r => `<article class="recipe-item">${saveButton(r)}${cooked.has(r.id)?'<span class="cooked-mark" aria-label="已做过">✓</span>':''}<a href="${recipeUrl(r.id)}">${img(r.icon,recipeName(r))}<h3>${esc(recipeName(r))}</h3><div class="ingredients-summary" title="${esc(textIngredients(r))}">${esc(textIngredients(r))}</div></a></article>`).join('')}</div>`;}
@@ -162,7 +162,7 @@ function detailPage(r, variantId) {
     ${r.sveVariants?`<label class="recipe-mode">${copy('原料版本','Ingredient version')} <select id="cornucopia-sve" aria-label="${copy('按游戏实际生效的 SVE 来源兼容设置选择','Match the SVE ingredient compatibility active in your game')}"><option value="off" ${cornucopiaSve?'':'selected'}>${copy('标准配方','Standard recipe')}</option><option value="on" ${cornucopiaSve?'selected':''}>${copy('SVE 联动配方','SVE ingredient variant')}</option></select></label>`:''}
     ${r.flexibleVariants||r.sveVariants?`<label class="recipe-mode">${copy('灵活配料','Flexible ingredients')} <select id="flexible-recipes">${Object.entries(ingredientModes).map(([mode, labels])=>`<option value="${mode}" ${ingredientMode===mode?'selected':''}>${copy(...labels)}</option>`).join('')}</select></label>`:''}
     ${section('ingredients','','食材',`<div class="ingredient-list">${r.ingredients.map(i=>`<a class="ingredient" href="${url('recipes',{q:ingredientName(i)})}" title="${esc(copy('查找也使用'+i.name+'的料理','Find recipes using '+ingredientName(i)))}">${i.icon?img(i.icon,ingredientName(i)):''}<span>${esc(ingredientName(i))}<small>× ${i.quantity}</small></span></a>`).join('')}</div>`)}
-    ${section('method','','做法',`<ol class="step-list">${steps.map(s=>`<li>${esc(s.replace(/[。.]$/,''))}</li>`).join('')}</ol><div><span class="key-note"><kbd>左键</kbd>拿放与判定</span><span class="key-note"><kbd>${copy('加工键','Cooking key')}</kbd>${copy('默认 Q；小游戏或自动加工','Default Q; minigame or automatic processing')}</span></div>${r.id==='plum_pudding'?'<p class="recipe-note">最后一份取完时返还空盆；背包满时空盆会落在附近。</p>':''}${r.pack==='rsv'&&r.sourceNumber===34?`<p class="recipe-note">${copy('出现同料选择时，选“山脊马赛克蛋糕”；取消选择不会消耗或转移材料。','If prompted to choose between dishes with the same ingredients, select Ridge Mosaic Cake. Cancelling does not consume or transfer ingredients.')}</p>`:''}`)}
+    ${section('method','','做法',`<ol class="step-list">${steps.map(s=>`<li>${esc(s.replace(/[。.]$/,''))}</li>`).join('')}</ol><div><span class="key-note"><kbd>${copy('左键','Left click')}</kbd>拿放与判定</span><span class="key-note"><kbd>Q</kbd>${copy('加工（默认）','Cook (default)')}</span><a class="key-note" href="#/start#controller">${copy('手柄','Controller')} <kbd>A</kbd>${copy('拿放','Interact')} <kbd>X</kbd>${copy('加工','Cook')} ↗</a></div>${r.id==='plum_pudding'?'<p class="recipe-note">最后一份取完时返还空盆；背包满时空盆会落在附近。</p>':''}${r.pack==='rsv'&&r.sourceNumber===34?`<p class="recipe-note">${copy('出现同料选择时，选“山脊马赛克蛋糕”；取消选择不会消耗或转移材料。','If prompted to choose between dishes with the same ingredients, select Ridge Mosaic Cake. Cancelling does not consume or transfer ingredients.')}</p>`:''}`)}
     ${section('diagram','','工序图',`<figure class="diagram-box"><button class="diagram-button" data-diagram="${diagram}" data-name="${esc(name)}" aria-label="${esc(copy('放大'+name+'工序图','Enlarge '+name+' process diagram'))}">${img(diagram,copy(name+'完整制作工序图',name+' complete process diagram'),'',`style="width:${copy(r.diagramWidth,r.diagramEnglishWidth||r.diagramWidth)*2}px"`)}</button></figure>`)}
     ${related.length?section('related','','也可以做',`<div class="related-recipes">${related.map(x=>`<a href="${recipeUrl(x.id)}">${img(x.icon,'')}${esc(recipeName(x))} ↗</a>`).join('')}</div>`):''}`;
 }
@@ -173,7 +173,7 @@ function coffeePage(r) {
   <div class="detail-actions"><button class="outline-button ${saved.has(r.id)?'on':''}" data-action="save" data-id="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?'★ 已收藏':'☆ 收藏菜谱'}</button><button class="outline-button ${cooked.has(r.id)?'on':''}" data-action="cook" data-id="${r.id}" aria-pressed="${cooked.has(r.id)}">${cooked.has(r.id)?'✓ 已经做过':'记为做过了'}</button><button class="plain-button" data-action="print">打印这道菜 ↗</button></div>
   <ul class="recipe-tools" aria-label="使用设备"><li><a href="#/stations#coffee-maker">${img(toolImage('咖啡机'),'')}咖啡机</a></li></ul>
   ${section('ingredients','01','食材',`<div class="ingredient-list"><a class="ingredient" href="${url('recipes',{q:ingredient.name})}">${img(ingredient.icon,ingredient.name)}<span>${esc(ingredient.name)}<small>× ${ingredient.quantity}</small></span></a></div>`)}
-  ${section('method','02','做法',`<div class="coffee-flow" aria-label="咖啡三杯经咖啡机即时制作一杯三倍浓缩咖啡"><div class="coffee-stage">${img(ingredient.icon,ingredient.name)}<span>${esc(ingredient.name)} × ${ingredient.quantity}</span></div><span class="coffee-arrow" aria-hidden="true">→</span><div class="coffee-stage">${img(toolImage('咖啡机'),'咖啡机','coffee-machine')}<span>左键点击咖啡机</span></div><span class="coffee-arrow" aria-hidden="true">→</span><div class="coffee-stage">${img(r.icon,recipeName(r))}<span>${esc(recipeName(r))} × ${r.outputQuantity}</span></div></div><p>${esc(copy(r.instructions,r.instructionsEnglish||r.instructions))}</p><p>咖啡机摆放在室内或室外均可，靠近后操作；一次点击制作一份。</p>`)}
+  ${section('method','02','做法',`<div class="coffee-flow" aria-label="咖啡三杯经咖啡机即时制作一杯三倍浓缩咖啡"><div class="coffee-stage">${img(ingredient.icon,ingredient.name)}<span>${esc(ingredient.name)} × ${ingredient.quantity}</span></div><span class="coffee-arrow" aria-hidden="true">→</span><div class="coffee-stage">${img(toolImage('咖啡机'),'咖啡机','coffee-machine')}<span>${copy('左键或手柄 A','Left click or controller A')}</span></div><span class="coffee-arrow" aria-hidden="true">→</span><div class="coffee-stage">${img(r.icon,recipeName(r))}<span>${esc(recipeName(r))} × ${r.outputQuantity}</span></div></div><p>${esc(copy(r.instructions,r.instructionsEnglish||r.instructions))}</p><p>${copy('咖啡机可放在室内或室外，每次制作一份。','Place the Coffee Maker indoors or outdoors. Each use makes one serving.')}</p>`)}
   ${section('rules','03','制作规则',`<p>产物固定为普通品质，记录制作次数；不使用小游戏，不获得厨艺经验，也不触发原料返还或额外产出。</p><p>咖啡不足或背包无法容纳成品时不扣材料。恰好三杯咖啡消耗后腾出的格子可用于接收成品。</p>`)}
   `;
 }
@@ -187,11 +187,24 @@ function startPage() {
     <a class="text-link" href="#/install">${copy('安装与常见问题 →','Installation & FAQ →')}</a>`)}
   ${section('first-egg','','亲手做一份煎鸡蛋',`
     <ol class="number-steps">
-      <li><div><strong>${copy('把一份任意蛋放进平底锅。','Add one egg of any kind to the frying pan.')}</strong><p>${copy('手持蛋，靠近有锅的炉位，左键投入。','Hold the egg, approach the pan on a burner, and left-click.')}</p></div></li>
-      <li><div><strong>${copy('按加工键，默认 Q。','Press the cooking key, Q by default.')}</strong><p>${copy('小游戏开启时，指针进入绿区后点击左键；关闭时自动加热，默认 6 秒。开关和按键都在 GMCM → 复杂料理中设置。','With minigames on, left-click as the pointer enters green. With them off, heating is automatic and takes 6 seconds by default. Change either setting in GMCM → Complex Cooking.')}</p></div></li>
-      <li><div><strong>${copy('完成后，用空盘接取。','Collect the finished dish with an empty plate.')}</strong><p>${copy('从盘架取盘，手持空盘左键点击平底锅。空盘无限取用，无需清洗。','Take a plate from the rack, hold it, and left-click the pan. Plates are unlimited and need no washing.')}</p></div></li>
+      <li><div><strong>${copy('把一份任意蛋放进平底锅。','Add one egg of any kind to the frying pan.')}</strong><p>${copy('手持蛋，面向平底锅，点击左键或按手柄 A。','Hold the egg, face the pan on the burner, then left-click or press A on your controller.')}</p></div></li>
+      <li><div><strong>${copy('按加工键（默认 Q）或手柄 X。','Press the cooking key (default Q) or X on your controller.')}</strong><p>${copy('小游戏开启时，指针进入绿区时点击左键或按 A；关闭时自动加热，默认 6 秒。开关和按键都在 GMCM → 复杂料理中设置。','With minigames on, left-click or press A when the pointer enters the green zone. With them off, heating is automatic and takes 6 seconds by default. Change either setting in GMCM → Complex Cooking.')}</p></div></li>
+      <li><div><strong>${copy('完成后，用空盘接取。','Collect the finished dish with an empty plate.')}</strong><p>${copy('从盘架取一只空盘，手持空盘面向平底锅，点击左键或按 A。空盘无限取用，无需清洗。','Hold an empty plate from the rack, face the pan, then left-click or press A. Plates are unlimited and need no washing.')}</p></div></li>
     </ol><a class="solid-button" href="${recipeUrl('fried_egg')}">${copy('打开煎鸡蛋菜谱 ↗','Open Fried Egg recipe ↗')}</a>`)}
-  ${section('controls','','操作', `<p>${copy('按住左键约 0.4 秒，可连续投入手中这一叠材料或取出砧板上的切配物；松手、移开光标、切换物品、开始加工或背包满时停止。容器搬运与盘内组装仍逐次操作。','Hold left click for about 0.4 seconds to add ingredients from the held stack or collect prepared board items repeatedly. Release, move the cursor, change items, start processing, or fill the inventory to stop. Move containers and assemble plates one action at a time.')}</p>` + table(
+  ${section('controller','',copy('手柄操作','Controller controls'),`
+    <p>${copy('以下按键以 Xbox 布局为准，需安装手柄版（Controller Support）。面向工位即可选中，当前目标会高亮。','Use the Controller Support edition. Buttons follow the Xbox layout. Face a station to highlight it.')} <a href="#/install#install">${copy('选择版本 →','Choose an edition →')}</a></p>
+    ${table([copy('场景','Where'),copy('操作','Controls')],[
+      [copy('切换工位','Station selection'),copy('按下右摇杆（R3）循环切换附近工位。炉灶和烤箱重叠时，按到烤箱高亮。','Press the right stick (R3) to cycle nearby stations. If the oven shares a tile with a burner, cycle until the oven lights up.')],
+      [copy('拿放与装盘','Handling food'),copy('按 A 投料、搬运容器、转移食材或装盘。长按 A 连续投料或领取砧板上的备料。','Press A to add or transfer ingredients, move containers, or plate food. Hold A to add several items or collect prepared ingredients from the board.')],
+      [copy('切配与加热','Prep and heat'),copy('按 X 开始或继续加工。小游戏中按 A 下刀或判定火候，X 暂停或继续，B 退出并保留进度。','Press X to start or resume. In a minigame, press A to cut or judge heat, X to pause or resume, and B to leave without losing progress.')],
+      [copy('做菜与冰箱','Cooking and storage'),copy('按 Y 打开做菜菜单。选中冰箱时，Y 存取食材，A 放入冷却或领取成品。','Press Y to open the cooking menu. At a fridge, Y opens storage and A starts cooling or collects the finished dish.')],
+      [copy('菜单','Menus'),copy('十字键或左摇杆移动，A 确认，B 返回。选择本批成品、回收食材时也适用。','Use the D-pad or left stick to move, A to confirm, and B to go back. This also works for choosing a batch output or recovering ingredients.')],
+      [copy('菜谱流程图','Recipe guide'),copy('按 X 置顶或取消置顶。选中“一键制作”后按 A。关闭菜单后，按下左摇杆（L3）切换收藏行。','Press X to pin or unpin the guide. Select Quick Cook and press A to cook directly. Outside menus, press the left stick (L3) to cycle rows of pinned guides.')],
+      [copy('手持盘架','Portable plate rack'),copy('按 X 切换两格或三格，按 Y 转向。已放置的盘架要先收起。','While holding the rack, press X to switch between two and three tiles or Y to rotate. Pick up a placed rack first.')],
+      [copy('厨房布局','Kitchen layout'),copy('用 LB / RB 翻动列表。按 A 选中工位，用十字键或左摇杆移动，再按 A 放置。按 B 返回列表。','Use LB / RB to scroll the list. Press A to select a station, move it with the D-pad or left stick, then press A to place it. B returns to the list.')]
+    ])}
+  `)}
+  ${section('controls','',copy('键鼠操作','Keyboard and mouse'), `<p>${copy('按住左键约 0.4 秒，可连续投入手中这一叠材料或取出砧板上的切配物；松手、移开光标、切换物品、开始加工或背包满时停止。容器搬运与盘内组装仍逐次操作。','Hold left click for about 0.4 seconds to add ingredients from the held stack or collect prepared board items repeatedly. Release, move the cursor, change items, start processing, or fill the inventory to stop. Move containers and assemble plates one action at a time.')}</p>` + table(
     [copy('按键','Control'),copy('作用','Action')], [
       [copy('左键','Left click'),copy('投料、拿放容器、装盘；小游戏内判定','Add ingredients, move containers, plate food; confirm a minigame attempt')],
       [copy('加工键 · 默认 Q','Cooking key · Default Q'),copy('靠近工位开始加工；小游戏内暂停／继续','Start at a nearby station; pause / resume inside a minigame')],
@@ -210,10 +223,10 @@ function stationsPage() {
     mixer:copy('放齐材料后自动搅拌，约 8 秒。端起搅拌盆，把混合物送往下一道工序。','Mixes automatically once all ingredients are added, taking about 8 seconds. Carry the bowl to the next stage.'),
     pan:copy('用于煎、炒。放入正确材料，把锅放上炉位，按加工键开始控火或自动加热。','For frying and sautéing. Add the required ingredients, place on a burner, and press the cooking key for the heat minigame or automatic heating.'),
     pot:copy('用于煮、炖、油炸。先完成菜谱要求的切配或搅拌，再放入锅中加热。','For boiling, stewing, and deep-frying. Complete any required prep or mixing before adding ingredients to the pot.'),
-    oven:copy('位于灶台下层，按菜谱放入半成品、整盘料理或搅拌盆，自动烘焙。','Below the stove. Add an intermediate item, plated dish, or mixing bowl as the recipe requires; baking is automatic.'),
+    oven:copy('位于灶台下层。手柄按下右摇杆（R3）切换到烤箱。按菜谱放入半成品、整盘料理或搅拌盆，自动烘焙。','Below the stove. On a controller, press the right stick (R3) to select the oven. Add an intermediate item, plated dish, or mixing bowl as the recipe requires; baking is automatic.'),
     steamer:copy('按加工键开始蒸制，可使用小游戏或自动加热。带盆的料理直接放入搅拌盆，不另需模具。','Press the cooking key to steam with a minigame or automatic heating. Bowl recipes accept the mixing bowl directly; no extra mold is needed.'),
-    cold:copy('原冰箱上层门用于储物，下层门用于冷却。端着已加热的深锅左键倒入，约 8 秒后直接取出，无需盘子。','The built-in fridge’s upper door opens storage; its lower door cools food. Pour from a heated pot with left click, then collect after about 8 seconds without a plate.'),
-    'coffee-maker':copy('手持 3 杯咖啡，左键点击已摆放的原版咖啡机，立即换取 1 杯普通品质三倍浓缩咖啡；保留每日产咖啡。','Hold 3 Coffee and left-click a placed vanilla Coffee Maker for 1 normal-quality Triple Shot Espresso. Daily coffee production is preserved.')
+    cold:copy('原冰箱上层门用于储物，下层门用于冷却。端着已加热的深锅，点击左键或按手柄 A 倒入，约 8 秒后直接取出，无需盘子。','The built-in fridge’s upper door opens storage; its lower door cools food. Pour from a heated pot with a left click or controller A, then collect after about 8 seconds without a plate.'),
+    'coffee-maker':copy('手持 3 杯咖啡，面向原版咖啡机，点击左键或按手柄 A，立即换取 1 杯普通品质三倍浓缩咖啡；保留每日产咖啡。','Hold 3 Coffee, face a vanilla Coffee Maker, then left-click or press A on a controller for 1 normal-quality Triple Shot Espresso. Daily coffee production is preserved.')
   };
   return `<h1>厨具与工位</h1>
     <p>${copy('容器可连同内容物搬运，材料、进度和成绩随容器保留。锅具离开炉位时暂停加热，放回兼容炉位继续；空台面用于临时放置。','Carry containers with their contents, progress, and scores intact. Heating pauses off a burner and resumes on a compatible burner. Empty counters hold items temporarily.')}</p>
@@ -240,17 +253,17 @@ function techniquesPage() {
     <p>${copy('房主可将两种自动时长分别设为 1～60 秒；已开始的步骤沿用原方式和时长。自动加工不会自行暂停世界时间，锅具离开炉位时暂停加热。','The host can set each automatic duration to 1–60 seconds. A started step keeps its original mode and duration. Automatic processing does not itself pause world time; heating pauses when cookware leaves the burner.')}</p>
   `)}
   ${section('prep','','切配',`
-    <p>${copy('移动的切割线进入未完成的目标范围时点击左键，命中 4 条线完成本轮。点偏计入尝试次数，已完成的线不能重复得分；准确率为命中次数 ÷ 尝试次数。','Left-click when the moving cutting line enters an unfinished target. Hit all four to complete the round. Misses count as attempts; completed targets cannot score twice. Accuracy is hits divided by attempts.')}</p>
+    <p>${copy('移动的切割线进入未完成的目标范围时点击左键或按手柄 A，命中 4 条线完成本轮。点偏计入尝试次数，已完成的线不能重复得分；准确率为命中次数 ÷ 尝试次数。','Left-click or press A on a controller when the moving cutting line enters an unfinished target. Hit all four to complete the round. Misses count as attempts; completed targets cannot score twice. Accuracy is hits divided by attempts.')}</p>
     <p>${copy('去壳与面团整形使用相同玩法。厨艺越高，切割线越慢，目标线仍为 4 条。','Shelling and dough shaping use the same minigame. Higher Cooking levels slow the cutting line; each round still has four targets.')}</p>
   `)}
   ${section('heat','','控火',`
-    ${table([copy('点击位置','Click position'),copy('加工进度','Progress')],[
-      [copy('绿色区域','Green zone'),'+20%'],[copy('其余区域','Other zones'),'+8%'],[copy('同一趟再次点击','Another click in the same sweep'),copy('不计入','Does not count')]
+    ${table([copy('判定位置','Pointer position'),copy('加工进度','Progress')],[
+      [copy('绿色区域','Green zone'),'+20%'],[copy('其余区域','Other zones'),'+8%'],[copy('同一趟重复判定','Repeated input in the same sweep'),copy('不计入','Does not count')]
     ])}
-    <p>${copy('每次指针折返，绿区会换位置。绿区宽度从厨艺 0 级的 12% 增至 10 级的 22%；越接近完成，指针越快。失误也推进加工，完成后等待装盘，不会烧坏。','The green zone moves each time the pointer turns. Its width grows from 12% at Cooking level 0 to 22% at level 10. The pointer speeds up as cooking progresses. Mistakes still advance cooking; finished food waits for plating and will not burn.')}</p>
+    <p>${copy('指针进入绿区时点击左键或按手柄 A。每次折返，绿区会换位置。绿区宽度从厨艺 0 级的 12% 增至 10 级的 22%；越接近完成，指针越快。失误也推进加工，完成后等待装盘，不会烧坏。','Left-click or press A on a controller in the green zone. The zone moves each time the pointer turns. Its width grows from 12% at Cooking level 0 to 22% at level 10. The pointer speeds up as cooking progresses. Mistakes still advance cooking; finished food waits for plating and will not burn.')}</p>
   `)}
   ${section('pause','','暂停与联机',`
-    <p>${copy('单人进入小游戏时，世界时钟和其他料理设备暂停。按加工键暂停或按 Esc 退出，保留目标、尝试次数、进度和失误；拿走锅具、重开窗口也不会重置成绩。','In single-player, opening a minigame pauses the world clock and other cooking stations. Pause with the cooking key or leave with Esc to keep targets, attempts, progress, and mistakes. Moving cookware or reopening the window does not reset scores.')}</p>
+    <p>${copy('单人进入小游戏时，世界时钟和其他料理设备暂停。按加工键或手柄 X 暂停，按 Esc 或手柄 B 退出，保留目标、尝试次数、进度和失误；拿走锅具、重开窗口也不会重置成绩。','In single-player, opening a minigame pauses the world clock and other cooking stations. Pause with the cooking key or controller X. Leave with Esc or controller B to keep targets, attempts, progress, and mistakes. Moving cookware or reopening the window does not reset scores.')}</p>
     <p>${copy('联机时，所有人进入小游戏或可暂停菜单后，世界时钟暂停，设备加工继续。每位玩家独立设置小游戏和加工键；一个手动工位同时限一人操作，暂不支持同机分屏。','In multiplayer, world time pauses when everyone opens a minigame or pausable menu, while stations keep processing. Each player sets their own minigame preference and key. Only one player can operate a manual station at a time. Split-screen is not supported.')}</p>
   `)}`;
 }
@@ -289,7 +302,7 @@ function qualityPage() {
   `)}
   ${section('ingredients-quality','','原料与调味',`
     <p>${copy('平均品质排除固定无星材料：面粉、糖、油、醋、大米、枫糖浆、墨汁、海草、绿藻、白藻、苔藓、山洞萝卜、姜、虚空蛋黄酱。普通品质的鱼、蔬果、奶、蛋仍按 0 档计入。','The quality average excludes fixed-quality ingredients: Flour, Sugar, Oil, Vinegar, Rice, Maple Syrup, Squid Ink, Seaweed, Green Algae, White Algae, Moss, Cave Carrot, Ginger, and Void Mayonnaise. Normal fish, produce, milk, and eggs still count as rank 0.')}</p>
-    <p>${copy('手持齐氏调味料，左键点击台面或厨具里的成品。每份消耗一个，将普通或银星提升至金星；金星、铱星和已调味料理不消耗。调味不改变原始评分、经验和首次奖励。','Hold Qi Seasoning and left-click a finished dish on a counter or in cookware. One seasoning upgrades one Normal or Silver serving to Gold. Gold, Iridium, and already-seasoned food consume none. Seasoning does not change the original score, XP, or first-time bonuses.')}</p>
+    <p>${copy('手持齐氏调味料，面向台面或厨具里的成品，点击左键或按手柄 A。每份消耗一个，将普通或银星提升至金星；金星、铱星和已调味料理不消耗。调味不改变原始评分、经验和首次奖励。','Hold Qi Seasoning and face the finished dish on a counter or in cookware. Left-click or press A on a controller. One seasoning upgrades one Normal or Silver serving to Gold. Gold, Iridium, and already-seasoned food consume none. Seasoning does not change the original score, XP, or first-time bonuses.')}</p>
     <p>${copy('三倍浓缩咖啡固定为普通品质，不使用上述评分。','Triple Shot Espresso is always normal quality and does not use these scoring rules.')}</p>
   `)}`;
 }
@@ -326,6 +339,12 @@ function cornucopiaGuide() {
 function installPage() {
   return `<h1>安装与常见问题</h1>
   ${section('install','','安装与更新',`
+    <p><a href="https://www.nexusmods.com/stardewvalley/mods/54899?tab=files" target="_blank" rel="noopener noreferrer">Nexus Mods · Main Files ↗</a> ${copy('两个主包只装一个。','Install only one of the two main files.')}</p>
+    ${table([copy('主包','Edition'),copy('适用操作','Input')],[
+      ['Standard',copy('仅用键鼠可继续使用标准版。','Keep this edition if you only use a keyboard and mouse.')],
+      ['Controller Support',`${copy('同时支持手柄和键鼠，无需额外手柄 Mod。','Controller, keyboard, and mouse. Includes the full mod. No extra controller mod is required.')} <a href="#/start#controller">${copy('手柄操作 →','Controller controls →')}</a>`]
+    ])}
+    <p>${copy('两个版本共用存档，菜谱与制作规则相同。切换时替换原有 ComplexCooking 文件夹，保留 config.json。','Both editions use the same saves, recipes, and cooking rules. To switch, replace the existing ComplexCooking folder and keep config.json.')}</p>
     <ul class="dependency-list">
       <li><a href="https://smapi.io/" target="_blank" rel="noopener noreferrer">SMAPI ↗</a><span>${copy('最低 4.1.0；已用 4.5.2 验证','Minimum 4.1.0; verified with 4.5.2')}</span></li>
       <li><a href="https://www.nexusmods.com/stardewvalley/mods/1348" target="_blank" rel="noopener noreferrer">SpaceCore ↗</a><span>1.28.4+</span></li>
@@ -379,7 +398,7 @@ function installPage() {
     <details><summary>${copy('为什么材料放不进去？','Why can’t I add an ingredient?')}</summary><p>${copy('材料和数量必须匹配当前工位与阶段的已学配方。不合适的材料不会扣除；按流程图检查是否应先切配或搅拌。','Ingredients and quantities must fit a known recipe at the current station and stage. Invalid ingredients are not consumed. Check the diagram for prep or mixing requirements.')}</p></details>
     <details><summary>${copy('完成的料理怎么取？','How do I collect finished food?')}</summary><p>${copy('锅中料理和生鱼片需要空盘；粉红蛋糕与冰箱冷却食物直接取出，整盘入炉的料理沿用原盘。详细操作见对应菜谱。','Pot dishes and Sashimi need an empty plate. Collect Pink Cake and cooled food directly; dishes baked on a plate keep that plate. Follow the individual recipe.')}</p></details>
     <details><summary>${copy('自动加工会重抽品质或清除失误吗？','Can automatic processing reroll quality or erase mistakes?')}</summary><p>${copy('不会。拿起锅具、重新装盘、切换设置或继续存档都会保留已有记录；已开工的步骤也不会被改成另一种加工方式。','No. Moving cookware, replating, changing settings, or reloading preserves existing records. A started step keeps its original processing mode.')}</p></details>
-    <details id="coffee"><summary>${copy('三倍浓缩咖啡怎么做？','How do I make Triple Shot Espresso?')}</summary><p>${copy('手持三杯咖啡，左键点击已放置的咖啡机。每次得到一杯普通品质三倍浓缩咖啡，不获得厨艺经验，保留机器当天产出。','Hold three Coffee and left-click a placed Coffee Maker. Each click yields one normal-quality Triple Shot Espresso, with no Cooking XP and no effect on the machine’s daily output.')} <a href="#/recipe/triple_shot_espresso">${copy('查看配方 →','View recipe →')}</a></p></details>
+    <details id="coffee"><summary>${copy('三倍浓缩咖啡怎么做？','How do I make Triple Shot Espresso?')}</summary><p>${copy('手持三杯咖啡，面向已放置的咖啡机，点击左键或按手柄 A。每次得到一杯普通品质三倍浓缩咖啡，不获得厨艺经验，保留机器当天产出。','Hold three Coffee, face a placed Coffee Maker, then left-click or press A on a controller. Each use yields one normal-quality Triple Shot Espresso, with no Cooking XP and no effect on the machine’s daily output.')} <a href="#/recipe/triple_shot_espresso">${copy('查看配方 →','View recipe →')}</a></p></details>
   `)}`;
 }
 
@@ -396,6 +415,7 @@ function route() {const raw=location.hash.slice(1)||'/';const parsed=new URL(raw
 function notFound() {return `${crumbs('页面未找到')}<div class="not-found"><h1>这一页，还没收进手册。</h1><a class="solid-button" href="#/recipes">去翻菜谱 →</a></div>`;}
 
 const searchDocs=[
+{name:copy('手柄操作','Controller controls'),terms:'手柄操作 手柄版 游戏手柄 控制器 摇杆 右摇杆 左摇杆 切换工位 烤箱 装盘 置顶 盘架 controller support gamepad xbox controls right stick left stick r3 l3 lb rb oven pin quick cook',href:'#/start#controller'},
 {name:copy('烹饪之爱兼容','Love of Cooking compatibility'),terms:'烹饪之爱 love of cooking blueberry 独立 技能 经验 菜单 guide skill xp',href:'#/install#love-of-cooking'},
 {name:copy('VPP 兼容补丁','VPP compatibility patch'),terms:'vanilla plus professions vpp 搅拌盆 厨具 落地 摆放 地上 mixing bowl cookware dropped ground placement',href:'#/install#vpp'},
 {name:'新手入门',terms:'入门 开始 操作 getting started beginner first egg controls',href:'#/start'},

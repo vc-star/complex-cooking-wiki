@@ -626,7 +626,7 @@ SpaceCore 发布页|SpaceCore download page
     localize(document.body);
     document.title = translate(document.title);
     const description = document.querySelector('meta[name="description"]');
-    if (language === 'en') description.content = 'Complex Cooking 1.5.7 Wiki. Browse 785 recipes, including 525 Cornucopia and 35 Love of Cooking dishes. Ingredients, variants, diagrams, skills, and compatibility.';
+    if (language === 'en') description.content = `Complex Cooking ${window.WIKI_DATA.version} Wiki. Browse ${window.WIKI_DATA.recipes.length} recipes, diagrams, keyboard and controller controls, skills, and compatibility guides.`;
     const observer = new MutationObserver(records => {
       observer.disconnect();
       for (const record of records) {
