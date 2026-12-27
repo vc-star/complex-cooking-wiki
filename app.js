@@ -5,8 +5,89 @@ const WIKI_VERSION = DATA.version;
 const copy = (zh, en) => window.WIKI_I18N.language === 'en' ? en : zh;
 const localizedSearchText = value => `${value} ${window.WIKI_I18N.translate(value)}`;
 const RECIPES = DATA.recipes;
-const PACKS = [{"id": "all", "zh": "全部", "en": "All"}, {"id": "base", "zh": "原版", "en": "Base Game"}, {"id": "sve", "zh": "SVE", "en": "SVE", "sourceZh": "SVE 1.15.11", "sourceEn": "SVE 1.15.11"}, {"id": "rsv", "zh": "RSV", "en": "RSV", "sourceZh": "RSV 2.5.17", "sourceEn": "RSV 2.5.17"}, {"id": "eastscarp", "zh": "东斯卡普", "en": "East Scarp", "sourceZh": "East Scarp Remastered 3.0.9", "sourceEn": "East Scarp Remastered 3.0.9"}, {"id": "wildflour", "zh": "野面粉", "en": "Wildflour", "sourceZh": "Wildflour’s Atelier Goods 2.1.2", "sourceEn": "Wildflour’s Atelier Goods 2.1.2"}, {"id": "cornucopia", "zh": "聚宝盆", "en": "Cornucopia", "sourceZh": "Cornucopia Cooking Recipes 1.0.10+", "sourceEn": "Cornucopia Cooking Recipes 1.0.10+"}, {"id": "loveofcooking", "zh": "烹饪之爱", "en": "Love of Cooking", "sourceZh": "Love of Cooking 2.0.9+", "sourceEn": "Love of Cooking 2.0.9+"}];
+const PACKS = [
+  {
+    "id": "all",
+    "zh": "全部",
+    "en": "All"
+  },
+  {
+    "id": "base",
+    "zh": "原版",
+    "en": "Base Game"
+  },
+  {
+    "id": "sve",
+    "zh": "SVE",
+    "en": "SVE",
+    "sourceZh": "SVE 1.15.11",
+    "sourceEn": "SVE 1.15.11"
+  },
+  {
+    "id": "rsv",
+    "zh": "RSV",
+    "en": "RSV",
+    "sourceZh": "RSV 2.5.17",
+    "sourceEn": "RSV 2.5.17"
+  },
+  {
+    "id": "eastscarp",
+    "zh": "东斯卡普",
+    "en": "East Scarp",
+    "sourceZh": "East Scarp Remastered 3.0.9",
+    "sourceEn": "East Scarp Remastered 3.0.9"
+  },
+  {
+    "id": "wildflour",
+    "zh": "野面粉",
+    "en": "Wildflour",
+    "sourceZh": "Wildflour’s Atelier Goods 2.1.2",
+    "sourceEn": "Wildflour’s Atelier Goods 2.1.2"
+  },
+  {
+    "id": "cornucopia",
+    "zh": "聚宝盆",
+    "en": "Cornucopia",
+    "sourceZh": "Cornucopia Cooking Recipes 1.0.10+",
+    "sourceEn": "Cornucopia Cooking Recipes 1.0.10+"
+  },
+  {
+    "id": "loveofcooking",
+    "zh": "烹饪之爱",
+    "en": "Love of Cooking",
+    "sourceZh": "Love of Cooking 2.0.9+",
+    "sourceEn": "Love of Cooking 2.0.9+"
+  },
+  {
+    "id": "sichuancuisine",
+    "zh": "川菜包",
+    "en": "Sichuan Cuisine",
+    "sourceZh": "川菜包",
+    "sourceEn": "Sichuan Cuisine",
+    "mod": 45676
+  },
+  {
+    "id": "chinesefood",
+    "zh": "中国胃",
+    "en": "Chinese Food",
+    "sourceZh": "中国胃",
+    "sourceEn": "Chinese Food",
+    "mod": 24323
+  }
+];
 const recipeName = r => copy(r.name,r.english);
+const packNames = new Map(PACKS.map(p => [p.id, copy(p.zh,p.en)]));
+const duplicateNames = new Set();
+const knownNames = new Set();
+for (const recipe of RECIPES) {
+  const key = recipeName(recipe).trim().toLowerCase();
+  if (knownNames.has(key)) duplicateNames.add(key);
+  knownNames.add(key);
+}
+function catalogName(r) {
+  const name = recipeName(r).trim();
+  return duplicateNames.has(name.toLowerCase()) ? name + ' · ' + packNames.get(r.pack || 'base') : name;
+}
 const ingredientName = i => copy(i.name,i.english||window.WIKI_I18N.translate(i.name));
 const ingredientModes = {
   off: ['关闭', 'Off'],
@@ -83,14 +164,14 @@ function homePage() {
   <div class="home-bottom"><section id="quick-reading"><div class="section-heading"><h2>常用指南</h2></div><ul class="reading-list"><li><a href="#/techniques"><b>切配与控火</b><em>↗</em></a></li><li><a href="#/quality"><b>品质与售价</b><em>↗</em></a></li><li><a href="#/skills"><b>厨艺与职业</b><em>↗</em></a></li><li><a href="#/install"><b>安装与常见问题</b><em>↗</em></a></li></ul></section><section class="quick-controls"><div class="section-heading"><h2>操作</h2><a href="#/start#controller">${copy('手柄操作','Controller controls')} ↗</a></div><dl><div><dt><kbd>左键</kbd></dt><dd>拿放、判定</dd></div><div><dt><kbd>${copy('加工键','Cooking key')}</kbd></dt><dd>${copy('默认 Q，可在 GMCM 改键','Default Q; rebind in GMCM')}</dd></div><div><dt>${img('assets/tools/plate.png','空盘')}</dt><dd>装盘接取</dd></div></dl></section></div>`;
 }
 function saveButton(r) {return `<button class="bookmark-small${saved.has(r.id)?' saved':''}" data-action="save" data-id="${r.id}" aria-label="${saved.has(r.id)?'取消收藏':'收藏'}${recipeName(r)}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?'★':'☆'}</button>`;}
-function gridItems(recipes) {return `<div class="recipe-grid">${recipes.map(r => `<article class="recipe-item">${saveButton(r)}${cooked.has(r.id)?'<span class="cooked-mark" aria-label="已做过">✓</span>':''}<a href="${recipeUrl(r.id)}">${img(r.icon,recipeName(r))}<h3>${esc(recipeName(r))}</h3><div class="ingredients-summary" title="${esc(textIngredients(r))}">${esc(textIngredients(r))}</div></a></article>`).join('')}</div>`;}
-function tableItems(recipes) {return `<table class="recipe-table"><thead><tr><th scope="col">料理</th><th scope="col">原料</th><th scope="col" class="table-tools">使用工位</th><th scope="col">收藏</th></tr></thead><tbody>${recipes.map(r => `<tr><td><a href="${recipeUrl(r.id)}">${img(r.icon,'')}${esc(recipeName(r))}${cooked.has(r.id)?' ✓':''}</a></td><td class="table-ingredients">${esc(textIngredients(r))}</td><td class="table-tools">${esc(r.tools.join(' / ')||'盘内组合')}</td><td>${saveButton(r)}</td></tr>`).join('')}</tbody></table>`;}
+function gridItems(recipes) {return `<div class="recipe-grid">${recipes.map(r => `<article class="recipe-item">${saveButton(r)}${cooked.has(r.id)?'<span class="cooked-mark" aria-label="已做过">✓</span>':''}<a href="${recipeUrl(r.id)}">${img(r.icon,recipeName(r))}<h3>${esc(catalogName(r))}</h3><div class="ingredients-summary" title="${esc(textIngredients(r))}">${esc(textIngredients(r))}</div></a></article>`).join('')}</div>`;}
+function tableItems(recipes) {return `<table class="recipe-table"><thead><tr><th scope="col">料理</th><th scope="col">原料</th><th scope="col" class="table-tools">使用工位</th><th scope="col">收藏</th></tr></thead><tbody>${recipes.map(r => `<tr><td><a href="${recipeUrl(r.id)}">${img(r.icon,'')}${esc(catalogName(r))}${cooked.has(r.id)?' ✓':''}</a></td><td class="table-ingredients">${esc(textIngredients(r))}</td><td class="table-tools">${esc(r.tools.join(' / ')||'盘内组合')}</td><td>${saveButton(r)}</td></tr>`).join('')}</tbody></table>`;}
 function filteredRecipes() {
   const q = catalogState.q.trim().toLowerCase();
   const items = RECIPES.map(recipeVariant).filter(r =>
     (catalogState.pack === 'all' || (r.pack || 'base') === catalogState.pack) &&
     (catalogState.tool === '全部' || r.tools.includes(catalogState.tool)) &&
-    (!q || [r.name, r.english, r.instructions, r.instructionsEnglish, r.pack,
+    (!q || [r.name, r.english, r.instructions, r.instructionsEnglish, r.pack, packNames.get(r.pack),
       ...r.ingredients.flatMap(i => [i.name, i.english || '']), ...r.tools]
       .map(localizedSearchText).join(' ').toLowerCase().includes(q)));
   if (catalogState.sort === 'name') items.sort((a,b) => recipeName(a).localeCompare(recipeName(b),window.WIKI_I18N.language === 'en' ? 'en' : 'zh-CN'));
@@ -145,12 +226,16 @@ function detailPage(r, variantId) {
     '需开启 ' + (cornucopiaTiers[r.recipeSetting]?.[0] || r.recipeSetting),
     'Requires ' + (cornucopiaTiers[r.recipeSetting]?.[1] || r.recipeSetting)
   ));
-  if(r.pack!=='base')context.push(copy(`需要来源 Mod 与 [CC] ${r.requiresContentPack}`,`Requires the source mod and [CC] ${r.requiresContentPack}`));
+  if(r.minimumCore)context.push(copy(`${packNames.get(r.pack)} · [CC] ${r.requiresContentPack} · 主包 ${r.minimumCore}+`,`${packNames.get(r.pack)} · [CC] ${r.requiresContentPack} · Complex Cooking ${r.minimumCore}+`));
+  else if(r.pack!=='base')context.push(copy(`需要来源 Mod 与 [CC] ${r.requiresContentPack}`,`Requires the source mod and [CC] ${r.requiresContentPack}`));
   if(r.loveOfCookingLevel)context.push(copy(`烹饪之爱等级 ${r.loveOfCookingLevel} 解锁`,`Unlocks at Love of Cooking level ${r.loveOfCookingLevel}`));
   if(activeOverride)context.push(copy('需要 [CC] Cornucopia 1.0.4+','Requires [CC] Cornucopia 1.0.4+'));
   if(r.collectWithoutPlate)context.push(copy('砧板成品可空手逐份领取','Collect servings from the cutting board by hand'));
-  if(r.stackFinishedServings)context.push(copy('成品可成叠领取','Finished servings can be collected as a stack'));
-  if((r.outputQuantity||1)>1)context.push(copy(`每批 ${r.outputQuantity} 份`,`Yields ${r.outputQuantity} per batch`));
+  if(r.servingsPerPlate)context.push(copy(`一只空盘一次领取 ${r.servingsPerPlate} 份`,`Collect all ${r.servingsPerPlate} servings with one empty plate`));
+  else {
+    if(r.stackFinishedServings)context.push(copy('成品可成叠领取','Finished servings can be collected as a stack'));
+    if((r.outputQuantity||1)>1)context.push(copy(`每批 ${r.outputQuantity} 份`,`Yields ${r.outputQuantity} per batch`));
+  }
   return `${crumbs(name,{href:'#/recipes',label:copy('全部菜谱','All Recipes')})}
     <div class="recipe-detail-top">${img(r.icon,name,'detail-icon')}<div><h1>${esc(name)}</h1>${context.length?`<p class="recipe-context">${esc(context.join(' · '))}</p>`:''}</div></div>
     <div class="detail-actions"><button class="outline-button ${saved.has(r.id)?'on':''}" data-action="save" data-id="${r.id}" aria-pressed="${saved.has(r.id)}">${saved.has(r.id)?'★ 已收藏':'☆ 收藏菜谱'}</button><button class="outline-button ${cooked.has(r.id)?'on':''}" data-action="cook" data-id="${r.id}" aria-pressed="${cooked.has(r.id)}">${cooked.has(r.id)?'✓ 已经做过':'记为做过了'}</button><button class="plain-button" data-action="print">打印这道菜 ↗</button></div>
@@ -161,7 +246,7 @@ function detailPage(r, variantId) {
     </select></label>` : ''}
     ${r.sveVariants?`<label class="recipe-mode">${copy('原料版本','Ingredient version')} <select id="cornucopia-sve" aria-label="${copy('按游戏实际生效的 SVE 来源兼容设置选择','Match the SVE ingredient compatibility active in your game')}"><option value="off" ${cornucopiaSve?'':'selected'}>${copy('标准配方','Standard recipe')}</option><option value="on" ${cornucopiaSve?'selected':''}>${copy('SVE 联动配方','SVE ingredient variant')}</option></select></label>`:''}
     ${r.flexibleVariants||r.sveVariants?`<label class="recipe-mode">${copy('灵活配料','Flexible ingredients')} <select id="flexible-recipes">${Object.entries(ingredientModes).map(([mode, labels])=>`<option value="${mode}" ${ingredientMode===mode?'selected':''}>${copy(...labels)}</option>`).join('')}</select></label>`:''}
-    ${section('ingredients','','食材',`<div class="ingredient-list">${r.ingredients.map(i=>`<a class="ingredient" href="${url('recipes',{q:ingredientName(i)})}" title="${esc(copy('查找也使用'+i.name+'的料理','Find recipes using '+ingredientName(i)))}">${i.icon?img(i.icon,ingredientName(i)):''}<span>${esc(ingredientName(i))}<small>× ${i.quantity}</small></span></a>`).join('')}</div>`)}
+    ${section('ingredients','','食材',`<div class="ingredient-list">${r.ingredients.map(i=>`<a class="ingredient" href="${i.recipeId?recipeUrl(i.recipeId):url('recipes',{q:ingredientName(i)})}" title="${esc(i.recipeId?copy('查看'+i.name+'的做法','View recipe for '+ingredientName(i)):copy('查找也使用'+i.name+'的料理','Find recipes using '+ingredientName(i)))}">${i.icon?img(i.icon,ingredientName(i)):''}<span>${esc(ingredientName(i))}<small>× ${i.quantity}</small></span></a>`).join('')}</div>`)}
     ${section('method','','做法',`<ol class="step-list">${steps.map(s=>`<li>${esc(s.replace(/[。.]$/,''))}</li>`).join('')}</ol><div><span class="key-note"><kbd>${copy('左键','Left click')}</kbd>拿放与判定</span><span class="key-note"><kbd>Q</kbd>${copy('加工（默认）','Cook (default)')}</span><a class="key-note" href="#/start#controller">${copy('手柄','Controller')} <kbd>A</kbd>${copy('拿放','Interact')} <kbd>X</kbd>${copy('加工','Cook')} ↗</a></div>${r.id==='plum_pudding'?'<p class="recipe-note">最后一份取完时返还空盆；背包满时空盆会落在附近。</p>':''}${r.pack==='rsv'&&r.sourceNumber===34?`<p class="recipe-note">${copy('出现同料选择时，选“山脊马赛克蛋糕”；取消选择不会消耗或转移材料。','If prompted to choose between dishes with the same ingredients, select Ridge Mosaic Cake. Cancelling does not consume or transfer ingredients.')}</p>`:''}`)}
     ${section('diagram','','工序图',`<figure class="diagram-box"><button class="diagram-button" data-diagram="${diagram}" data-name="${esc(name)}" aria-label="${esc(copy('放大'+name+'工序图','Enlarge '+name+' process diagram'))}">${img(diagram,copy(name+'完整制作工序图',name+' complete process diagram'),'',`style="width:${copy(r.diagramWidth,r.diagramEnglishWidth||r.diagramWidth)*2}px"`)}</button></figure>`)}
     ${related.length?section('related','','也可以做',`<div class="related-recipes">${related.map(x=>`<a href="${recipeUrl(x.id)}">${img(x.icon,'')}${esc(recipeName(x))} ↗</a>`).join('')}</div>`):''}`;
@@ -192,7 +277,7 @@ function startPage() {
       <li><div><strong>${copy('完成后，用空盘接取。','Collect the finished dish with an empty plate.')}</strong><p>${copy('从盘架取一只空盘，手持空盘面向平底锅，点击左键或按 A。空盘无限取用，无需清洗。','Hold an empty plate from the rack, face the pan, then left-click or press A. Plates are unlimited and need no washing.')}</p></div></li>
     </ol><a class="solid-button" href="${recipeUrl('fried_egg')}">${copy('打开煎鸡蛋菜谱 ↗','Open Fried Egg recipe ↗')}</a>`)}
   ${section('controller','',copy('手柄操作','Controller controls'),`
-    <p>${copy('以下按键以 Xbox 布局为准，需安装手柄版（Controller Support）。面向工位即可选中，当前目标会高亮。','Use the Controller Support edition. Buttons follow the Xbox layout. Face a station to highlight it.')} <a href="#/install#install">${copy('选择版本 →','Choose an edition →')}</a></p>
+    <p>${copy('主包已支持手柄。以下按键以 Xbox 布局为准。面向工位即可选中，当前目标会高亮。','Controller support is built in. Buttons follow the Xbox layout. Face a station to highlight it.')}</p>
     ${table([copy('场景','Where'),copy('操作','Controls')],[
       [copy('切换工位','Station selection'),copy('按下右摇杆（R3）循环切换附近工位。炉灶和烤箱重叠时，按到烤箱高亮。','Press the right stick (R3) to cycle nearby stations. If the oven shares a tile with a burner, cycle until the oven lights up.')],
       [copy('拿放与装盘','Handling food'),copy('按 A 投料、搬运容器、转移食材或装盘。长按 A 连续投料或领取砧板上的备料。','Press A to add or transfer ingredients, move containers, or plate food. Hold A to add several items or collect prepared ingredients from the board.')],
@@ -317,13 +402,16 @@ function updateNotebook() {const el=$('#notebook-results');if(!el)return;const s
 function packInstallContent() {
   return `<p>${copy('主包提供原版料理与公共框架。扩展料理需同时安装来源 Mod 和对应的独立 [CC] 适配包；各包可单独选择。','The main mod provides base-game recipes and the shared framework. Expansion recipes need both the source mod and its separate [CC] compatibility pack. Choose each pack independently.')}</p>
     ${table([copy('适配包','Compatibility pack'),copy('收录','Recipes'),copy('所需模组','Required mod')],PACKS.filter(p=>!['all','base'].includes(p.id)).map(p=>[
-      `<a href="${url('recipes',{pack:p.id})}">${copy(p.zh,p.en)}</a>`,String(RECIPES.filter(r=>r.pack===p.id).length),copy(p.sourceZh,p.sourceEn)
+      `<a href="${url('recipes',{pack:p.id})}">${copy(p.zh,p.en)}</a>`,String(RECIPES.filter(r=>r.pack===p.id).length),p.mod ? `<a href="https://www.nexusmods.com/stardewvalley/mods/${p.mod}" target="_blank" rel="noopener noreferrer">${copy(p.sourceZh,p.sourceEn)} ↗</a>` + (p.id==='sichuancuisine'
+        ? ' + Scale Up'
+        : ` + <a href="https://www.nexusmods.com/stardewvalley/mods/32882" target="_blank" rel="noopener noreferrer">Chinese Food Continued ↗</a> ${copy('（覆盖原包）','(merge over the original)')} + Animal Husbandry Mod + Mail Framework Mod`) : copy(p.sourceZh,p.sourceEn)
     ]))}
+    <p>${copy('川菜包和中国胃各有独立的 [CC] 1.0.0 适配包，均需主包 1.5.9+ 和 Content Patcher。两包可单独安装。同名菜请按所属包查看用料。','Sichuan Cuisine and Chinese Food each have a separate [CC] 1.0.0 pack. Both require Complex Cooking 1.5.9+ and Content Patcher. Install either or both. For dishes with the same name, check the pack before gathering ingredients.')}</p>
     <p>${copy('把 ComplexCooking、来源 Mod 和所选 [CC] 文件夹分别放入游戏 Mods。仅安装来源 Mod 不会加载本 Wiki 的手工流程；联机玩家需统一相关包的版本与安装状态。','Place ComplexCooking, the source mods, and the selected [CC] folders separately in Mods. The source mod alone does not enable these workflows. Multiplayer participants need matching versions and installed packs.')}</p>`;
 }
 
 function cornucopiaGuide() {
-  return `<p>${copy('[CC] Cornucopia 1.0.5 需要主包至少 1.5.5，并搭配 Cornucopia Cooking Recipes 1.0.10+。菜谱随来源 Mod 的设置和进度解锁。','[CC] Cornucopia 1.0.5 requires Complex Cooking 1.5.5 or later and Cornucopia Cooking Recipes 1.0.10+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
+  return `<p>${copy('[CC] Cornucopia 1.0.6 需要主包至少 1.5.5，并搭配 Cornucopia Cooking Recipes 1.0.10+。菜谱随来源 Mod 的设置和进度解锁。','[CC] Cornucopia 1.0.6 requires Complex Cooking 1.5.5 or later and Cornucopia Cooking Recipes 1.0.10+. Recipe availability follows the source mod’s settings and unlocks.')}</p>
     ${table([copy('来源档位','Recipe tier'),copy('家庭厨师','Home Cook'),copy('世界旅行者','World Traveler')],[
       [copy('基础','Basic'),'39','113'],
       [copy('必备','Essential'),'76','197'],
@@ -339,12 +427,7 @@ function cornucopiaGuide() {
 function installPage() {
   return `<h1>安装与常见问题</h1>
   ${section('install','','安装与更新',`
-    <p><a href="https://www.nexusmods.com/stardewvalley/mods/54899?tab=files" target="_blank" rel="noopener noreferrer">Nexus Mods · Main Files ↗</a> ${copy('两个主包只装一个。','Install only one of the two main files.')}</p>
-    ${table([copy('主包','Edition'),copy('适用操作','Input')],[
-      ['Standard',copy('仅用键鼠可继续使用标准版。','Keep this edition if you only use a keyboard and mouse.')],
-      ['Controller Support',`${copy('同时支持手柄和键鼠，无需额外手柄 Mod。','Controller, keyboard, and mouse. Includes the full mod. No extra controller mod is required.')} <a href="#/start#controller">${copy('手柄操作 →','Controller controls →')}</a>`]
-    ])}
-    <p>${copy('两个版本共用存档，菜谱与制作规则相同。切换时替换原有 ComplexCooking 文件夹，保留 config.json。','Both editions use the same saves, recipes, and cooking rules. To switch, replace the existing ComplexCooking folder and keep config.json.')}</p>
+    <p><a href="https://www.nexusmods.com/stardewvalley/mods/54899?tab=files" target="_blank" rel="noopener noreferrer">Complex Cooking ${WIKI_VERSION} ↗</a> ${copy('主包同时支持键鼠和手柄。更新时替换旧主包，只保留一份 ComplexCooking。','The main file supports both keyboard and mouse and controllers. Replace your old installation and keep only one copy of ComplexCooking.')} <a href="#/start#controller">${copy('手柄操作 →','Controller controls →')}</a></p>
     <ul class="dependency-list">
       <li><a href="https://smapi.io/" target="_blank" rel="noopener noreferrer">SMAPI ↗</a><span>${copy('最低 4.1.0；已用 4.5.2 验证','Minimum 4.1.0; verified with 4.5.2')}</span></li>
       <li><a href="https://www.nexusmods.com/stardewvalley/mods/1348" target="_blank" rel="noopener noreferrer">SpaceCore ↗</a><span>1.28.4+</span></li>
@@ -395,6 +478,7 @@ function installPage() {
   ${section('faq','','常见问题',`
     <details><summary>${copy('为什么厨房里没有新工位？','Why are the new stations missing?')}</summary><p>${copy('确认已安装全部前置、标题界面的“启用 Mod”已开启，并至少升级一次房屋。移开挡住工位的家具；安装农夫小店时，还要确认当前建筑选择了复杂料理厨房。','Check all dependencies, Enable Mod on the title screen, and the first house upgrade. Clear furniture from station spaces. With Farmer’s Store installed, select the Complex Cooking kitchen for the current building.')}</p></details>
     <details><summary>${copy('为什么按 Q 没反应？','Why does Q do nothing?')}</summary><p>${copy('检查 GMCM 中的加工键，靠近已放齐正确材料的切配或加热工位。小游戏关闭时会直接开始自动加工；搅拌、烘焙和冷却不需要按键启动。','Check your configured cooking key and approach a prep or heat station with the correct ingredients. With minigames off, processing starts automatically after the keypress. Mixing, baking, and cooling need no start key.')}</p></details>
+    <details><summary>${copy('材料相同，怎么选成品？','How do I choose between recipes with the same ingredients?')}</summary><p>${copy('多道已学菜谱共用材料时，开工前选择本批成品。取消会保留原料。做肉夹馍时选“烙馍”，做火锅单独切香肠时选“香肠片”。','If several known recipes match, choose the output before processing. Cancel to keep the ingredients. Choose the flatbread for Roujiamo, or sausage slices when preparing the sausage separately for hot pot.')}</p></details>
     <details><summary>${copy('为什么材料放不进去？','Why can’t I add an ingredient?')}</summary><p>${copy('材料和数量必须匹配当前工位与阶段的已学配方。不合适的材料不会扣除；按流程图检查是否应先切配或搅拌。','Ingredients and quantities must fit a known recipe at the current station and stage. Invalid ingredients are not consumed. Check the diagram for prep or mixing requirements.')}</p></details>
     <details><summary>${copy('完成的料理怎么取？','How do I collect finished food?')}</summary><p>${copy('锅中料理和生鱼片需要空盘；粉红蛋糕与冰箱冷却食物直接取出，整盘入炉的料理沿用原盘。详细操作见对应菜谱。','Pot dishes and Sashimi need an empty plate. Collect Pink Cake and cooled food directly; dishes baked on a plate keep that plate. Follow the individual recipe.')}</p></details>
     <details><summary>${copy('自动加工会重抽品质或清除失误吗？','Can automatic processing reroll quality or erase mistakes?')}</summary><p>${copy('不会。拿起锅具、重新装盘、切换设置或继续存档都会保留已有记录；已开工的步骤也不会被改成另一种加工方式。','No. Moving cookware, replating, changing settings, or reloading preserves existing records. A started step keeps its original processing mode.')}</p></details>
@@ -415,11 +499,13 @@ function route() {const raw=location.hash.slice(1)||'/';const parsed=new URL(raw
 function notFound() {return `${crumbs('页面未找到')}<div class="not-found"><h1>这一页，还没收进手册。</h1><a class="solid-button" href="#/recipes">去翻菜谱 →</a></div>`;}
 
 const searchDocs=[
-{name:copy('手柄操作','Controller controls'),terms:'手柄操作 手柄版 游戏手柄 控制器 摇杆 右摇杆 左摇杆 切换工位 烤箱 装盘 置顶 盘架 controller support gamepad xbox controls right stick left stick r3 l3 lb rb oven pin quick cook',href:'#/start#controller'},
+{name:copy('川菜包 · 63 道','Sichuan Cuisine · 63 recipes'),terms:'川菜包 sichuancuisine sichuan cuisine dhg 45676',href:'#/recipes?pack=sichuancuisine'},
+{name:copy('中国胃 · 54 道','Chinese Food · 54 recipes'),terms:'中国胃 chinesefood chinese food continued 24323 32882',href:'#/recipes?pack=chinesefood'},
+{name:copy('手柄操作','Controller controls'),terms:'手柄操作 游戏手柄 控制器 摇杆 右摇杆 左摇杆 切换工位 烤箱 装盘 置顶 盘架 controller support gamepad xbox controls right stick left stick r3 l3 lb rb oven pin quick cook',href:'#/start#controller'},
 {name:copy('烹饪之爱兼容','Love of Cooking compatibility'),terms:'烹饪之爱 love of cooking blueberry 独立 技能 经验 菜单 guide skill xp',href:'#/install#love-of-cooking'},
 {name:copy('VPP 兼容补丁','VPP compatibility patch'),terms:'vanilla plus professions vpp 搅拌盆 厨具 落地 摆放 地上 mixing bowl cookware dropped ground placement',href:'#/install#vpp'},
 {name:'新手入门',terms:'入门 开始 操作 getting started beginner first egg controls',href:'#/start'},
-{name:copy('扩展料理与独立适配包','Expansion recipes & cooking packs'),terms:'SVE RSV EastScarp Wildflour Cornucopia 东斯卡普 野面粉 聚宝盆 independent content packs flexible 灵活配料',href:'#/install#content-packs'},
+{name:copy('扩展料理与独立适配包','Expansion recipes & cooking packs'),terms:'SVE RSV EastScarp Wildflour Cornucopia 东斯卡普 野面粉 聚宝盆 川菜包 中国胃 中式料理 SichuanCuisine Sichuan Cuisine ChineseFood Chinese Food independent content packs flexible 灵活配料',href:'#/install#content-packs'},
 {name:'厨具与工位',terms:'厨房 布局 姜岛 盘架 工位 农舍 kitchen layout island farmhouse rack stations tools',href:'#/stations'},
 {name:'切配与控火',terms:'小游戏 自动 加工 关闭 Q 时间 暂停 minigame automatic prep heat cooking key pause timer',href:'#/techniques'},
 {name:'料理品质',terms:'自动 品质 铱星 概率 调味料 售价 计算 quality automatic probability iridium price calculator seasoning',href:'#/quality'},
@@ -428,8 +514,8 @@ const searchDocs=[
 function search(query) {
   const q=query.trim().toLowerCase();
   const docs=q?searchDocs.filter(d=>localizedSearchText(d.name+' '+d.terms).toLowerCase().includes(q)):searchDocs.slice(0,3);
-  const found=(q?RECIPES.map(recipeVariant).filter(r=>[r.name,r.english,r.instructions,r.instructionsEnglish,r.pack,...r.ingredients.flatMap(i=>[i.name,i.english||''])].map(localizedSearchText).join(' ').toLowerCase().includes(q)):['fried_egg','pumpkin_soup','pizza'].map(id=>byId.get(id))).slice(0,15);
-  $('#search-results').innerHTML=docs.map(d=>`<a class="search-result category" href="${d.href}"><span>${esc(d.name)}</span><span class="search-arrow">↗</span></a>`).join('')+found.map(r=>`<a class="search-result" href="${recipeUrl(r.id)}">${img(r.icon,'')}<span>${esc(recipeName(r))}<small>${esc(textIngredients(r))}</small></span><span class="search-arrow">↗</span></a>`).join('')+(!docs.length&&!found.length?'<p class="search-no-results">这一页没有找到。试试更短的菜名或食材名称。</p>':'');
+  const found=(q?RECIPES.map(recipeVariant).filter(r=>[r.name,r.english,r.instructions,r.instructionsEnglish,r.pack,packNames.get(r.pack),...r.ingredients.flatMap(i=>[i.name,i.english||''])].map(localizedSearchText).join(' ').toLowerCase().includes(q)).sort((a,b)=>Number([b.name,b.english].some(n=>n.trim().toLowerCase()===q))-Number([a.name,a.english].some(n=>n.trim().toLowerCase()===q))):['fried_egg','pumpkin_soup','pizza'].map(id=>byId.get(id))).slice(0,15);
+  $('#search-results').innerHTML=docs.map(d=>`<a class="search-result category" href="${d.href}"><span>${esc(d.name)}</span><span class="search-arrow">↗</span></a>`).join('')+found.map(r=>`<a class="search-result" href="${recipeUrl(r.id)}">${img(r.icon,'')}<span>${esc(catalogName(r))}<small>${esc(textIngredients(r))}</small></span><span class="search-arrow">↗</span></a>`).join('')+(!docs.length&&!found.length?'<p class="search-no-results">这一页没有找到。试试更短的菜名或食材名称。</p>':'');
 }
 
 function openSearch() {const d=$('#search-dialog');if(d.open)return;d.showModal();$('#dialog-query').value='';search('');$('#dialog-query').focus();}

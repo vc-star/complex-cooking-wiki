@@ -626,7 +626,7 @@ SpaceCore 发布页|SpaceCore download page
     localize(document.body);
     document.title = translate(document.title);
     const description = document.querySelector('meta[name="description"]');
-    if (language === 'en') description.content = `Complex Cooking ${window.WIKI_DATA.version} Wiki. Browse ${window.WIKI_DATA.recipes.length} recipes, diagrams, keyboard and controller controls, skills, and compatibility guides.`;
+    if (language === 'en') description.content = `Complex Cooking ${window.WIKI_DATA.version} Wiki. Browse ${window.WIKI_DATA.recipes.length} recipes including Sichuan Cuisine and Chinese Food, with step-by-step diagrams, controls and installation guides.`;
     const observer = new MutationObserver(records => {
       observer.disconnect();
       for (const record of records) {
